@@ -1,0 +1,99 @@
+<title>계양신도시 3D 조성도</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#f5f2eb; --ink:#243040; --muted:#5c6675; --line:#d8d0c2; --panel:#ffffff;
+    --res:#e7b8a1; --resg:#dcc8bc; --ind:#a9c4dd; --com:#f2cf7a; --sch:#c9b6e6; --park:#8fbf78; --water:#a8cde6; --rail:#2f3a48; --brt:#d33a2f;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#1b1f26; --ink:#e8ecf2; --muted:#a2acb9; --line:#3a4250; --panel:#252b34; color-scheme:dark; } }
+  :root[data-theme="dark"]{ --bg:#1b1f26; --ink:#e8ecf2; --muted:#a2acb9; --line:#3a4250; --panel:#252b34; color-scheme:dark; }
+  body{ background:var(--bg); color:var(--ink); font-family:"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; padding-block:16px; padding-inline:16px; }
+  .wrap{ max-width:1600px; margin:0 auto; display:grid; gap:14px; }
+  h1{ font-size:1.35rem; margin:0; font-weight:700; letter-spacing:-.01em; text-wrap:balance; }
+  .sub{ color:var(--muted); font-size:.9rem; margin:0; }
+  .stage{ aspect-ratio:16/9; max-width:100%; background:#e9e4d8; border:1px solid var(--line); border-radius:6px; overflow:hidden; position:relative; }
+  .stage #mapsvg, .stage svg{ width:100%; height:100%; display:block; }
+  .stage text{ font-family:"Noto Sans KR", sans-serif; fill:#243040; }
+  .lbl-water{ font-size:15px; fill:#2e6a94; font-weight:500; }
+  .lbl-zone{ font-size:17px; font-weight:700; fill:#1f3f5f; paint-order:stroke; stroke:#fff; stroke-width:4px; }
+  .lbl-zone-sub{ font-size:12.5px; fill:#3d5a78; paint-order:stroke; stroke:#fff; stroke-width:3px; }
+  .lbl-zone-s{ font-size:13px; font-weight:700; fill:#6b4f12; }
+  .lbl-park{ font-size:12.5px; fill:#2f6b2a; font-weight:500; }
+  .lbl-brt{ font-size:12.5px; fill:#b02a20; font-weight:500; paint-order:stroke; stroke:#fff; stroke-width:3px; }
+  .lbl-generic{ font-size:12.5px; fill:#6b5f57; }
+  .lbl-block{ font-size:14px; font-weight:700; fill:#5a2d1c; paint-order:stroke; stroke:#fff; stroke-width:3px; }
+  .lbl-school{ font-size:11.5px; fill:#4a3480; paint-order:stroke; stroke:#fff; stroke-width:3px; }
+  .lbl-station{ font-size:13px; font-weight:700; fill:#243040; paint-order:stroke; stroke:#fff; stroke-width:3px; }
+  .lbl-dir{ font-size:13px; fill:#4a4438; font-weight:500; paint-order:stroke; stroke:#fff; stroke-width:3px; }
+  .pin line{ stroke:#243040; stroke-width:2; }
+  .pin circle{ fill:#d33a2f; stroke:#fff; stroke-width:2.5; }
+  .pin text{ font-size:13px; font-weight:700; fill:#fff; }
+  .pin-pub circle{ fill:#1f6fb2; }
+  .compass text{ font-size:12px; font-weight:700; fill:#243040; }
+  .note{ position:absolute; left:12px; bottom:12px; background:rgba(255,255,255,.92); color:#243040; border:1px solid #c9c1af; border-radius:6px; padding:8px 10px; font-size:12px; line-height:1.45; max-width:520px; }
+  .legend{ position:absolute; right:12px; top:12px; background:rgba(255,255,255,.94); color:#243040; border:1px solid #c9c1af; border-radius:6px; padding:10px 12px; font-size:12px; line-height:1.5; display:grid; gap:4px; }
+  .legend b{ font-size:12.5px; }
+  .sw{ display:inline-block; width:14px; height:11px; border:1px solid rgba(0,0,0,.25); vertical-align:-1px; margin-right:6px; border-radius:2px; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:820px){ .grid{ grid-template-columns:1fr; } .legend{ display:none; } .note{ display:none; } }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px 14px; font-size:.9rem; }
+  .panel h2{ font-size:1rem; margin:0 0 8px; }
+  table{ border-collapse:collapse; width:100%; font-size:.85rem; }
+  th,td{ border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th{ color:var(--muted); font-weight:500; }
+  .tag{ display:inline-block; padding:1px 7px; border-radius:10px; font-size:.75rem; font-weight:700; }
+  .t-c{ background:#dbeee0; color:#1d5d33; } .t-l{ background:#fbe6c8; color:#7a4a08; } .t-x{ background:#e6e2dc; color:#5c5248; }
+  ul{ margin:0; padding-left:1.1em; }
+</style>
+<div class="wrap">
+  <div>
+    <h1>계양신도시(인천계양 공공주택지구) 개념적 3D 아이소메트릭 조성도</h1>
+    <p class="sub">기준일 2026-09-23 · 보도·모집공고에서 확인된 상대 위치만 반영 · 공식 토지이용계획도 미열람(원문 접속 차단) → 건물 형태·층수·정류장 위치는 확정 계획이 아님</p>
+  </div>
+  <div class="stage" id="map">
+    <div id="mapsvg"></div>
+    <div class="legend">
+      <b>범례</b>
+      <span><i class="sw" style="background:var(--res)"></i>공동주택 · 위치 확인 블록 (A6·AC3·AC4·A2·A3)</span>
+      <span><i class="sw" style="background:var(--resg);border-style:dashed"></i>공동주택 · 블록번호 미확인(개념적 표현)</span>
+      <span><i class="sw" style="background:var(--com)"></i>중심상업 · 주상복합(AC)</span>
+      <span><i class="sw" style="background:var(--ind)"></i>도시첨단산단(자족·산업·업무)</span>
+      <span><i class="sw" style="background:var(--sch)"></i>학교 부지</span>
+      <span><i class="sw" style="background:var(--park)"></i>공원 · 계양벼리 선형공원</span>
+      <span><i class="sw" style="background:var(--water)"></i>하천 · 아라뱃길</span>
+      <span><i class="sw" style="background:var(--rail)"></i>운영 중 철도 (공항철도 · 인천1호선)</span>
+      <span><i class="sw" style="background:#fff;border:2px dashed var(--brt)"></i>S-BRT 계획 노선 (개통일 미정)</span>
+      <span>● 빨강 핀 = 민간분양 번호 · ● 파랑 핀 = 공공분양 A6</span>
+    </div>
+    <div class="note">
+      <b>개념적 입체 표현 안내.</b> 지구 경계·산단 위치·선형공원·도로·BRT 선형·블록번호 미표기 주거군은 개략 배치입니다. A6(박촌동 178-4, 박촌역 생활권, 북측 초등학교 부지)·AC3/AC4(박촌역 인접, 유·초·중 부지 앞)·A2/A3(박촌역 1km 이내)는 보도·공고 문구 기준의 상대 위치입니다. A4·A5·A7·A15·A21은 위치 미확인이라 지도에 찍지 않았습니다.
+    </div>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <h2>민간분양 블록 위치 표시 결과</h2>
+      <table>
+        <tr><th>번호</th><th>블록·단지명</th><th>지도 표시</th><th>근거</th></tr>
+        <tr><td>1</td><td>AC3·AC4 계양신도시 카이브 유보라 (1,110세대)</td><td><span class="tag t-c">표시</span></td><td>"AC3 인근 박촌역", "단지 앞 유·초·중 부지, 계양벼리·문화공원 인접" (반도건설 보도자료, 2026-09-01)</td></tr>
+        <tr><td>2</td><td>A7 한림건설 (662세대)</td><td><span class="tag t-x">미표시</span></td><td>위치 미확인 (2023.5 LH 택지공고 A4·A7 2필지 6.6만㎡)</td></tr>
+        <tr><td>3</td><td>A21 대방산업개발 (536세대)</td><td><span class="tag t-x">미표시</span></td><td>위치 미확인 (임대주택건설형 용지 추정)</td></tr>
+        <tr><td>4</td><td>A4 금강주택 (379세대)</td><td><span class="tag t-x">미표시</span></td><td>위치 미확인</td></tr>
+        <tr><td>5</td><td>A15 신해공영·우미건설 (546세대)</td><td><span class="tag t-x">미표시</span></td><td>위치 미확인 (임대주택건설형 용지 추정)</td></tr>
+        <tr><td>6</td><td>A5 호반산업 (691세대)</td><td><span class="tag t-x">미표시</span></td><td>위치 미확인</td></tr>
+        <tr><td>A6</td><td>인천계양 A6 공공분양 (663세대)</td><td><span class="tag t-c">표시</span></td><td>박촌동 178-4, 북측 초등학교(초1) 부지 2029.3 개교 예정, 계양벼리 도보 5분 (LH 공고 보도, 2026-08-31)</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>공식 도면으로 대체·검증할 자료 (원본 링크)</h2>
+      <ul>
+        <li>iH 인천도시공사 계양테크노밸리 토지이용계획도: <a href="https://land.ih.co.kr/open_content/sub/gyeyang/drawing.jsp">land.ih.co.kr/…/gyeyang/drawing.jsp</a> · 토지이용계획표: <a href="https://land.ih.co.kr/open_content/sub/gyeyang/chart.jsp">chart.jsp</a></li>
+        <li>국토교통부 고시 제2025-937호 (지구지정 4차 변경·지구계획 3차 변경 승인): <a href="https://eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=628605">토지이음 seq=628605</a></li>
+        <li>3기 신도시 공식 사이트 계양 지구개요: <a href="https://www.xn--3-3u6ey6lv7rsa.kr/kor/CMS/Contents/Contents.do?mCode=MN056">3기신도시.kr MN056</a></li>
+        <li>국토부 인천계양 A-6BL 사업계획 승인 고시문(PDF): <a href="https://www.molit.go.kr/LCMS/DWN.jsp?fold=/N01_B/&fileName=5._%EA%B3%A0%EC%8B%9C%EB%AC%B8(%EC%9D%B8%EC%B2%9C%EA%B3%84%EC%96%91_A-6BL).pdf">molit.go.kr 고시문</a></li>
+      </ul>
+      <p style="margin:8px 0 0;color:var(--muted);font-size:.85rem">위 도면을 확보하면 A1~A21·AC 블록 좌표, 학교 개수, 산단 경계를 확정해 이 조성도를 갱신할 수 있습니다.</p>
+    </div>
+  </div>
+</div>
+<script src="gyeyang-map.js"></script>
+<script>renderGyeyangMap(document.getElementById('mapsvg'));</script>
