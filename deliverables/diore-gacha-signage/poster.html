@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>DIORE CLINIC – SNS LUCKY DRAW signage</title>
+<link rel="stylesheet" href="node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/poppins/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/poppins/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-jp/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-jp/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/700.css">
+<style>
+/* ── 인쇄 규격: 재단 210×297mm(A4) + 사방 도련 3mm → 216×303mm.
+      아크릴 실측이 다르면 --w / --h 만 바꾸면 전체가 비례 유지됩니다. ── */
+:root{
+  --bleed:3mm; --w:210mm; --h:297mm;
+  --burgundy:#7B1E3A; --burgundy-d:#5E1229; --rose:#E4557C; --pink:#F8CFDA; --pink-l:#FDEDF1;
+  --ivory:#FFF9F1; --gold:#C39A45; --gold-l:#F1DBA3; --ink:#4A2530;
+}
+@page{ size:216mm 303mm; margin:0 }
+*{ box-sizing:border-box; margin:0; padding:0 }
+html,body{ width:216mm; height:303mm; background:#fff }
+body{ font-family:'Poppins','Noto Sans KR',sans-serif; color:var(--ink); -webkit-print-color-adjust:exact; print-color-adjust:exact }
+.ko{ font-family:'Noto Sans KR',sans-serif } .ja{ font-family:'Noto Sans JP',sans-serif }
+.zh{ font-family:'Noto Sans SC',sans-serif } .en{ font-family:'Poppins',sans-serif }
+
+.sheet{ position:relative; width:216mm; height:303mm; overflow:hidden;
+  background:linear-gradient(180deg,#FBDDE5 0,#FDEDF1 112mm,var(--ivory) 150mm,var(--ivory) 100%) }
+.trim{ position:absolute; left:var(--bleed); top:var(--bleed); width:var(--w); height:var(--h) }
+
+/* ── 1. 헤더 ── */
+.brand{ position:absolute; top:8mm; left:0; right:0; text-align:center; font-weight:600; font-size:5mm;
+  letter-spacing:.42em; color:var(--burgundy); padding-left:.42em }
+.brand::before,.brand::after{ content:""; display:inline-block; width:22mm; height:.35mm; background:var(--gold);
+  vertical-align:middle; margin:0 4mm }
+.sns{ position:absolute; top:14mm; left:0; right:0; text-align:center; font-weight:900; font-size:40mm; line-height:1;
+  color:var(--rose); letter-spacing:.02em; -webkit-text-stroke:1.4mm #fff; paint-order:stroke fill }
+.lucky{ position:absolute; top:54mm; left:0; right:0; text-align:center; font-weight:900; font-size:26.5mm; line-height:1;
+  color:var(--burgundy); white-space:nowrap; letter-spacing:-.01em; -webkit-text-stroke:1.4mm #fff; paint-order:stroke fill }
+.bunny{ position:absolute; left:9mm; top:11mm; width:40mm }
+.gacha{ position:absolute; right:12mm; top:9mm; width:34mm }
+.win{ position:absolute; top:85mm; left:50%; transform:translateX(-50%) rotate(-2deg); height:24mm; padding:0 13mm;
+  border-radius:12mm; background:var(--burgundy); border:1mm solid var(--gold-l); box-shadow:0 0 0 .6mm var(--gold);
+  color:#FFE7A8; font-weight:900; font-size:18.5mm; line-height:22mm; white-space:nowrap; letter-spacing:.01em }
+.win b{ color:#fff; font-weight:900 }
+.spark{ position:absolute; fill:var(--gold) } .dot{ position:absolute; border-radius:50% }
+
+/* ── 2. 다국어 안내 ── */
+.tag{ position:absolute; top:114mm; left:10mm; right:10mm; text-align:center }
+.tag .main{ font-weight:900; font-size:7.6mm; color:var(--burgundy); letter-spacing:-.02em; margin-bottom:2.4mm }
+.tag .rows{ display:grid; width:fit-content; margin:0 auto; grid-template-columns:auto auto; gap:1.3mm 3mm; align-items:center; text-align:left }
+.chip{ font:800 2.7mm/1 'Poppins'; color:#fff; background:var(--rose); border-radius:3mm; padding:1.25mm 2.4mm 1.1mm;
+  letter-spacing:.06em; text-align:center }
+.tag .rows span:not(.chip){ font-weight:700; font-size:4.9mm; line-height:1.2; color:var(--ink) }
+
+/* ── 섹션 제목 ── */
+.sec{ position:absolute; left:8mm; right:8mm; display:flex; align-items:center; gap:3mm; color:var(--burgundy) }
+.sec h2{ font:900 6.4mm/1 'Poppins'; letter-spacing:.04em; white-space:nowrap }
+.sec small{ font-size:3.5mm; font-weight:700; white-space:nowrap; opacity:.85 }
+.sec i{ flex:1; height:.4mm; background:var(--gold) }
+
+/* ── 3. 참여 방법 ── */
+.steps{ position:absolute; top:161mm; left:8mm; right:8mm; display:grid; grid-template-columns:1fr 6mm 1fr 6mm 1fr; align-items:center }
+.step{ position:relative; height:51mm; background:#fff; border:.5mm solid var(--pink); border-radius:5mm; text-align:center; padding-top:7mm }
+.step .no{ position:absolute; top:-3.6mm; left:50%; transform:translateX(-50%); background:var(--burgundy); color:#fff;
+  font:800 3.5mm/1 'Poppins'; letter-spacing:.08em; padding:1.9mm 4.4mm 1.7mm; border-radius:4mm; white-space:nowrap }
+.step .no b{ color:#FFE7A8; font-weight:900 }
+.ico{ height:17mm; display:flex; align-items:center; justify-content:center; gap:2mm }
+.ico .c{ width:17mm; height:17mm; border-radius:50%; background:var(--pink-l); border:.5mm solid var(--pink); display:flex; align-items:center; justify-content:center }
+.ico .c svg{ width:10.5mm; height:10.5mm }
+.ico .s{ width:14.5mm; height:14.5mm; border-radius:4mm; background:var(--burgundy); display:flex; align-items:center; justify-content:center }
+.ico .s svg{ width:8.6mm; height:8.6mm; fill:#fff }
+.step .l1{ font:800 4.5mm/1.15 'Poppins'; color:var(--burgundy); margin-top:2.6mm }
+.step .l2{ font-weight:900; font-size:4.4mm; line-height:1.25; margin-top:.9mm }
+.step .l3{ font-weight:500; font-size:3.15mm; line-height:1.4; margin-top:.9mm; color:#6b4350 }
+.arrow{ justify-self:center; width:4.4mm; height:7mm; fill:var(--gold) }
+.note{ position:absolute; top:215.5mm; left:8mm; right:8mm; text-align:center; font-size:2.75mm; font-weight:500; color:#7a5560; line-height:1.5 }
+.qrslot{ display:none }
+body.with-qr .note{ right:34mm; text-align:left; top:215mm }
+body.with-qr .qrslot{ display:flex; position:absolute; top:213.2mm; right:8mm; width:22mm; height:9.6mm; border:.4mm dashed var(--burgundy);
+  border-radius:2mm; align-items:center; justify-content:center; font:800 2.6mm/1.2 'Poppins'; color:var(--burgundy); text-align:center }
+
+/* ── 4. 경품 ── */
+.prizes{ position:absolute; top:234mm; left:8mm; right:8mm; display:flex; flex-wrap:wrap; gap:2.6mm }
+.p{ position:relative; background:#fff; border:.5mm solid var(--pink); border-radius:4mm; display:flex; align-items:center; gap:2.6mm; padding:0 3mm }
+.p.top{ height:25mm } .p.sub{ height:21mm; flex:0 0 53mm; padding:0 2.4mm; gap:2mm }
+.p.sub.wide{ flex:1 }
+.p.p1{ flex:0 0 104mm; background:linear-gradient(135deg,#8A2443,var(--burgundy-d)); border:.7mm solid var(--gold); color:#fff }
+.p.p2{ flex:1; background:#FCE3EA; border:.7mm solid var(--rose) }
+.rank{ flex:none; width:15mm; text-align:center; color:var(--burgundy) }
+.rank svg{ width:8.5mm; height:6mm; display:block; margin:0 auto .5mm }
+.rank b{ display:block; font:900 5.6mm/1 'Noto Sans KR' } .rank em{ display:block; font:800 2.5mm/1.3 'Poppins'; font-style:normal; letter-spacing:.04em }
+.p1 .rank{ color:#FFE7A8 }
+.sub .rank{ width:10.5mm } .sub .rank b{ font-size:4.6mm } .sub .rank em{ font-size:2.2mm }
+.name{ flex:1; min-width:0 }
+.name .k{ font-weight:900; font-size:6.4mm; line-height:1.1; letter-spacing:-.02em; white-space:nowrap }
+.name .e{ font:800 3.4mm/1.25 'Poppins'; margin-top:.6mm; white-space:nowrap }
+.name .o{ font-size:2.45mm; font-weight:500; line-height:1.35; margin-top:.4mm; opacity:.9; white-space:nowrap }
+.p1 .name .k{ font-size:7.6mm; color:#FFE7A8 } .p2 .name .k{ font-size:7.2mm; color:var(--burgundy) }
+.sub .name .k{ font-size:4.3mm } .sub .name .e{ font-size:2.6mm } .sub .name .o{ font-size:2.1mm }
+.sub .name .k small{ font-size:2.6mm; font-weight:700; letter-spacing:0 }
+.qty{ flex:none; text-align:center; border-left:.3mm solid rgba(123,30,58,.25); padding-left:2.4mm; color:var(--burgundy) }
+.qty b{ display:block; font:900 7mm/1 'Poppins' } .qty span{ font-size:2.3mm; font-weight:700; white-space:nowrap }
+.p1 .qty{ color:#fff; border-color:rgba(255,255,255,.35) }
+.sub .qty{ padding-left:1.8mm } .sub .qty b{ font-size:5.2mm } .sub .qty span{ font-size:2mm }
+
+/* ── 5. 고지 ── */
+.foot{ position:absolute; left:6mm; right:6mm; bottom:4.6mm; text-align:center; font-size:2.3mm; line-height:1.5; font-weight:500; color:#8a6470 }
+</style>
+</head>
+<body>
+<div class="sheet"><div class="trim">
+
+  <!-- 장식 (인쇄만으로 구현되는 평면 컨페티) -->
+  <svg class="spark" style="left:60mm;top:21mm;width:6mm" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg>
+  <svg class="spark" style="left:143mm;top:40mm;width:4.5mm" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg>
+  <svg class="spark" style="left:19mm;top:92mm;width:5mm" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg>
+  <svg class="spark" style="left:186mm;top:89mm;width:6mm" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg>
+  <i class="dot" style="left:5mm;top:9mm;width:3mm;height:3mm;background:#F3A9BC"></i>
+  <i class="dot" style="left:200mm;top:8mm;width:2.4mm;height:2.4mm;background:var(--gold-l)"></i>
+  <i class="dot" style="left:33mm;top:98mm;width:2.4mm;height:2.4mm;background:#F3A9BC"></i>
+  <i class="dot" style="left:176mm;top:101mm;width:3mm;height:3mm;background:#F3A9BC"></i>
+  <i class="dot" style="left:10mm;top:106mm;width:2mm;height:2mm;background:var(--gold-l)"></i>
+  <i class="dot" style="left:198mm;top:78mm;width:2mm;height:2mm;background:var(--gold)"></i>
+
+  <div class="brand">DIORE CLINIC</div>
+  <div class="sns">SNS</div>
+  <div class="lucky" id="lucky">LUCKY DRAW</div>
+
+  <!-- 토끼 캐릭터: 기존 안내판 캐릭터를 참고해 다시 그린 벡터. 원본 AI/PSD가 있으면 이 SVG만 교체 -->
+  <svg class="bunny" viewBox="0 0 200 215">
+    <g stroke="#8E4456" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="rotate(-13 70 55)"><ellipse cx="70" cy="50" rx="19" ry="46" fill="#fff"/><ellipse cx="70" cy="54" rx="9" ry="31" fill="#F9BFCB" stroke="none"/></g>
+      <g transform="rotate(13 130 55)"><ellipse cx="130" cy="50" rx="19" ry="46" fill="#fff"/><ellipse cx="130" cy="54" rx="9" ry="31" fill="#F9BFCB" stroke="none"/></g>
+      <ellipse cx="100" cy="186" rx="46" ry="26" fill="#fff"/>
+      <ellipse cx="100" cy="118" rx="70" ry="57" fill="#fff"/>
+      <path d="M64 114q9-12 18 0M118 114q9-12 18 0" fill="none" stroke-width="4"/>
+      <path d="M90 128q10 15 20 0z" fill="#E8607A" stroke-width="2.6"/>
+      <rect x="66" y="160" width="68" height="46" rx="5" fill="#F58FA8"/>
+      <rect x="60" y="150" width="80" height="16" rx="4" fill="#F9B3C3"/>
+      <path d="M100 150v56" stroke="#F1DBA3" stroke-width="9"/><path d="M60 158h80" stroke="#F1DBA3" stroke-width="0"/>
+      <path d="M100 150c-22-22-34 2-0 0c34 2 22-22 0 0z" fill="#F1DBA3" stroke="#C39A45" stroke-width="2.6"/>
+      <ellipse cx="62" cy="176" rx="11" ry="9" fill="#fff"/><ellipse cx="138" cy="176" rx="11" ry="9" fill="#fff"/>
+    </g>
+    <ellipse cx="52" cy="132" rx="11" ry="7" fill="#F9B3C3"/><ellipse cx="148" cy="132" rx="11" ry="7" fill="#F9B3C3"/>
+  </svg>
+
+  <!-- 가챠 일러스트 (평면 벡터) -->
+  <svg class="gacha" viewBox="0 0 200 262">
+    <defs>
+      <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#D9B25C"/><stop offset=".5" stop-color="#F3DFA6"/><stop offset="1" stop-color="#C39A45"/></linearGradient>
+      <clipPath id="gl"><circle cx="100" cy="96" r="72"/></clipPath>
+    </defs>
+    <rect x="76" y="6" width="48" height="20" rx="9" fill="url(#g)" stroke="#A9812F" stroke-width="3"/>
+    <circle cx="100" cy="96" r="76" fill="#FFF7F9" stroke="#C39A45" stroke-width="6"/>
+    <g clip-path="url(#gl)" stroke="#fff" stroke-width="2.5">
+      <circle cx="52" cy="128" r="19" fill="#F58FA8"/><circle cx="92" cy="140" r="19" fill="#F1DBA3"/><circle cx="134" cy="134" r="19" fill="#E4557C"/>
+      <circle cx="160" cy="112" r="17" fill="#FBD3DC"/><circle cx="72" cy="104" r="18" fill="#FFFFFF" stroke="#F3A9BC"/><circle cx="112" cy="104" r="18" fill="#F9B3C3"/>
+      <circle cx="40" cy="98" r="15" fill="#F1DBA3"/><circle cx="144" cy="84" r="16" fill="#fff" stroke="#F3A9BC"/><circle cx="94" cy="74" r="16" fill="#E4557C"/>
+      <circle cx="60" cy="158" r="18" fill="#FBD3DC"/><circle cx="118" cy="164" r="18" fill="#fff" stroke="#F3A9BC"/>
+    </g>
+    <path d="M50 62q18-26 46-28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+    <path d="M38 166h124l12 78q1 12-11 12H37q-12 0-11-12z" fill="url(#g)" stroke="#A9812F" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="100" cy="204" r="26" fill="#fff" stroke="#A9812F" stroke-width="3"/>
+    <text x="100" y="218" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="40" fill="#7B1E3A">D</text>
+    <rect x="146" y="222" width="20" height="22" rx="4" fill="#7B1E3A"/>
+  </svg>
+
+  <div class="win">100% <b>WIN!</b></div>
+
+  <!-- ✎ 수정 가능 영역 ①: 참여 유도 문구 (운영 정책 확정 시 여기만 교체) -->
+  <div class="tag">
+    <div class="main ko">SNS 이벤트 참여하고 행운의 가챠에 도전하세요!</div>
+    <div class="rows">
+      <span class="chip">ENG</span><span class="en">Join our SNS Lucky Draw!</span>
+      <span class="chip">JPN</span><span class="ja">SNSイベントに参加してガチャに挑戦！</span>
+      <span class="chip">CHN</span><span class="zh">参与SNS活动，赢取幸运扭蛋机会！</span>
+    </div>
+  </div>
+
+  <div class="sec" style="top:150mm"><h2>HOW TO JOIN</h2><small><span class="ko">참여 방법</span> · <span class="ja">参加方法</span> · <span class="zh">参与方式</span></small><i></i></div>
+
+  <!-- ✎ 수정 가능 영역 ②: 참여 3단계 (플랫폼·조건은 미확정 → 확정 표기하지 않음) -->
+  <div class="steps">
+    <div class="step">
+      <div class="no">STEP <b>1</b></div>
+      <div class="ico"><span class="s" data-icon="instagram"></span><span class="s" data-icon="tiktok"></span><span class="s" data-icon="threads"></span></div>
+      <div class="l1">Check the SNS event</div>
+      <div class="l2 ko">SNS 이벤트 확인</div>
+      <div class="l3"><span class="ja">SNSイベントをチェック</span><br><span class="zh">查看SNS活动</span></div>
+    </div>
+    <svg class="arrow" viewBox="0 0 10 16"><path d="M1 0l9 8-9 8z"/></svg>
+    <div class="step">
+      <div class="no">STEP <b>2</b></div>
+      <div class="ico"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#7B1E3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M9.2 12.2l2.1 2.1 3.7-4.1" stroke="#E4557C"/></svg></span></div>
+      <div class="l1">Complete the steps</div>
+      <div class="l2 ko">참여 조건 완료</div>
+      <div class="l3"><span class="ja">参加条件をクリア</span><br><span class="zh">完成参与条件</span></div>
+    </div>
+    <svg class="arrow" viewBox="0 0 10 16"><path d="M1 0l9 8-9 8z"/></svg>
+    <div class="step">
+      <div class="no">STEP <b>3</b></div>
+      <div class="ico"><span class="c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="#fff" stroke="#7B1E3A" stroke-width="2.2"/><path d="M2.8 12a9.2 9.2 0 0 1 18.4 0z" fill="#E4557C" stroke="#7B1E3A" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 7.6q2-2.2 4.6-2.4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span></div>
+      <div class="l1">Show staff &amp; draw!</div>
+      <div class="l2 ko">참여 확인 후 가챠 뽑기</div>
+      <div class="l3"><span class="ja">スタッフ確認後、ガチャを回す</span><br><span class="zh">工作人员确认后抽扭蛋</span></div>
+    </div>
+  </div>
+  <div class="note">
+    <span class="ko">※ 참여 가능 SNS 및 참여 조건은 이벤트 안내를 확인해 주세요.</span> <span class="en">See the event details for eligible platforms &amp; conditions.</span><br>
+    <span class="ja">※ 対象SNS・参加条件はイベント案内をご確認ください。</span> <span class="zh">※ 可参与的平台及条件请以活动说明为准。</span>
+  </div>
+  <div class="qrslot">QR<br>EVENT INFO</div>
+
+  <div class="sec" style="top:224mm"><h2>PRIZES</h2><small><span class="ko">경품</span> · <span class="ja">景品</span> · <span class="zh">奖品</span></small><i></i></div>
+
+  <!-- 경품: 기존 안내판의 순위·수량·품목 그대로 (변경 금지) -->
+  <div class="prizes">
+    <div class="p top p1">
+      <div class="rank"><svg viewBox="0 0 34 24"><path d="M2 22h30l2-16-9 7-8-12-8 12-9-7z" fill="#F1DBA3" stroke="#C39A45" stroke-width="1.6" stroke-linejoin="round"/></svg><b>1위</b><em>1st PRIZE</em></div>
+      <div class="name"><div class="k ko">울쎄라 100샷</div><div class="e">Ulthera 100 shots</div><div class="o"><span class="ja">ウルセラ 100ショット</span> · <span class="zh">Ulthera 100发</span></div></div>
+      <div class="qty"><b>1</b><span><span class="ko">개</span> · ea</span></div>
+    </div>
+    <div class="p top p2">
+      <div class="rank"><svg viewBox="0 0 34 24"><path d="M2 22h30l2-16-9 7-8-12-8 12-9-7z" fill="#E9E4E6" stroke="#9C8C92" stroke-width="1.6" stroke-linejoin="round"/></svg><b>2위</b><em>2nd PRIZE</em></div>
+      <div class="name"><div class="k ko">온다 50kJ</div><div class="e">Onda 50 kJ</div><div class="o"><span class="ja">オンダ 50kJ</span> · <span class="zh">Onda 50kJ</span></div></div>
+      <div class="qty"><b>3</b><span><span class="ko">개</span> · ea</span></div>
+    </div>
+    <div class="p sub">
+      <div class="rank"><b>3위</b><em>3rd</em></div>
+      <div class="name"><div class="k ko">리쥬더마</div><div class="e">Rejuderma</div><div class="o"><span class="ja">リジュダーマ</span> · <span class="zh">Rejuderma</span></div></div>
+      <div class="qty"><b>7</b><span><span class="ko">개</span> · ea</span></div>
+    </div>
+    <div class="p sub wide">
+      <div class="rank"><b>4위</b><em>4th</em></div>
+      <div class="name"><div class="k ko">코레톡스 보톡스 <small>(주름 1부위)</small></div><div class="e">Coretox Botox (1 wrinkle area)</div><div class="o"><span class="ja">コアトックス(しわ1部位)</span> · <span class="zh">Coretox肉毒素(1个部位)</span></div></div>
+      <div class="qty"><b>20</b><span><span class="ko">개</span> · ea</span></div>
+    </div>
+    <div class="p sub">
+      <div class="rank"><b>5위</b><em>5th</em></div>
+      <div class="name"><div class="k ko">마스크팩 1장</div><div class="e">1 Sheet Mask</div><div class="o"><span class="ja">シートマスク 1枚</span> · <span class="zh">面膜 1片</span></div></div>
+      <div class="qty"><b>70</b><span><span class="ko">개</span> · ea</span></div>
+    </div>
+  </div>
+
+  <!-- ✎ 수정 가능 영역 ③: 고지 문구 (법무 검토 후 확정) -->
+  <div class="foot">
+    <span class="ko">참여 조건 및 경품 지급 기준은 병원 운영 정책에 따릅니다.</span> &nbsp;<span class="en">Entry conditions and prize terms follow clinic policy.</span><br>
+    <span class="ja">参加条件・景品の提供基準は当院の運営方針に準じます。</span> &nbsp;<span class="zh">参与条件及奖品发放标准以本院运营政策为准。</span>
+  </div>
+</div></div>
+</body>
+</html>

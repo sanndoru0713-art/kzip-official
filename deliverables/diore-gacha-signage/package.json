@@ -1,0 +1,2 @@
+{"name":"diore-gacha-signage","private":true,"version":"1.0.0","scripts":{"build":"node build.js"},
+"dependencies":{"@fontsource/poppins":"^5","@fontsource/noto-sans-kr":"^5","@fontsource/noto-sans-jp":"^5","@fontsource/noto-sans-sc":"^5","simple-icons":"^15"}}
