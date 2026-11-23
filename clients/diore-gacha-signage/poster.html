@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Diore Clinic SNS Lucky Draw</title>
+<link rel="stylesheet" href="node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/poppins/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/poppins/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-jp/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-jp/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/700.css">
+<style>
+/* 재단 사이즈 A4 210×297mm + 사방 도련 3mm = 216×303mm */
+@page { size: 216mm 303mm; margin: 0; }
+:root{
+  --bur:#8A1838; --bur-d:#64102A; --pink:#F7CFD8; --pink-l:#FDEDF1; --ivory:#FFF9F2;
+  --gold:#C29A45; --gold-l:#EBD49A; --ink:#3A2A2E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:216mm;height:303mm}
+body{font-family:"Poppins","Noto Sans KR",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ko{font-family:"Poppins","Noto Sans KR",sans-serif}
+.en{font-family:"Poppins","Noto Sans KR",sans-serif}
+.jp{font-family:"Poppins","Noto Sans JP",sans-serif}
+.cn{font-family:"Poppins","Noto Sans SC",sans-serif}
+.page{position:relative;width:216mm;height:303mm;padding:3mm;overflow:hidden;
+  background:linear-gradient(180deg,var(--pink-l) 0%,#FCE3E9 34%,var(--ivory) 46%,var(--ivory) 100%)}
+.dots{position:absolute;inset:0;width:100%;height:100%}
+.trim{position:relative;width:210mm;height:297mm;padding:8mm 11mm 6mm;display:flex;flex-direction:column}
+
+/* ───── 헤더 ───── */
+.brand{display:flex;align-items:center;justify-content:center;gap:4mm;font-weight:600;font-size:5mm;letter-spacing:.42em;color:var(--bur)}
+.brand i{display:block;width:26mm;height:.4mm;background:var(--gold)}
+.brand span{padding-left:.42em}
+h1{margin-top:2.5mm;text-align:center;font-weight:900;color:var(--bur);line-height:.93;font-size:25.5mm;letter-spacing:-.01em;white-space:nowrap}
+.winrow{display:flex;align-items:center;justify-content:space-between;margin-top:2mm;height:37mm}
+.winrow svg.char{height:39mm;width:auto;flex:none}
+.win{flex:none;background:var(--bur);color:#fff;border:1.1mm solid var(--gold-l);outline:.5mm solid var(--gold);
+  border-radius:20mm;padding:2.5mm 9mm 2mm;font-weight:900;font-size:19mm;line-height:1;letter-spacing:.005em;white-space:nowrap}
+.win b{color:var(--gold-l);font-weight:900}
+.tags{margin-top:3mm;display:grid;grid-template-columns:1fr 1fr;gap:1.8mm 3mm}
+.tag{display:flex;align-items:center;gap:2.2mm;background:rgba(255,255,255,.82);border-radius:3mm;padding:1.7mm 2.6mm;font-weight:700;font-size:3.75mm;line-height:1.25;color:var(--bur-d);white-space:nowrap}
+.chip{flex:none;font-family:"Poppins";font-weight:800;font-size:2.5mm;letter-spacing:.06em;color:#fff;background:var(--bur);border-radius:5mm;padding:.7mm 1.9mm}
+
+/* ───── 섹션 공통 ───── */
+.sec{display:flex;align-items:baseline;gap:3mm;margin:5mm 0 2.4mm}
+.sec h2{font-weight:900;font-size:6.6mm;color:var(--bur);letter-spacing:.03em;line-height:1}
+.sec p{font-weight:700;font-size:3.3mm;color:var(--gold);letter-spacing:.02em}
+.sec i{flex:1;height:.4mm;background:var(--gold-l);align-self:center}
+
+/* ───── 참여 방법 ───── */
+.steps{display:grid;grid-template-columns:1fr 5mm 1fr 5mm 1fr;align-items:stretch}
+.arrow{align-self:center;justify-self:center;width:4.4mm;height:6mm}
+.step{background:#fff;border:.4mm solid var(--pink);border-radius:4.5mm;padding:3mm 2.5mm 2.8mm;text-align:center;position:relative}
+.no{display:inline-block;font-weight:900;font-size:3.5mm;letter-spacing:.08em;color:#fff;background:var(--bur);border-radius:5mm;padding:.9mm 3.4mm}
+.ico{height:21mm;margin:2.2mm 0 1.8mm;display:flex;align-items:center;justify-content:center;gap:2.6mm}
+.ico svg.big{height:21mm;width:auto}
+.qr{width:19.5mm;height:19.5mm;border:.5mm dashed var(--bur);border-radius:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:5mm;color:var(--bur);line-height:1}
+.qr small{font-weight:600;font-size:2mm;letter-spacing:.08em;margin-top:.8mm}
+.sns{display:flex;flex-direction:column;gap:1.5mm}
+.sns svg{width:5.6mm;height:5.6mm;fill:var(--bur)}
+.step .t1{font-weight:900;font-size:4.5mm;color:var(--bur-d);line-height:1.2;white-space:nowrap}
+.step .t2{font-weight:500;font-size:2.95mm;line-height:1.42;color:var(--ink);margin-top:.8mm;white-space:nowrap}
+
+/* ───── 경품 ───── */
+.prizes{display:grid;grid-template-columns:repeat(12,1fr);gap:2.4mm}
+.pz{background:#fff;border:.4mm solid var(--pink);border-radius:4.5mm;padding:2.6mm 3mm;display:flex;align-items:center;gap:2.6mm;grid-column:span 4}
+.pz.s3{grid-column:span 3}.pz.s5{grid-column:span 5}
+.pz.top{grid-column:span 6;border:.7mm solid var(--gold);background:linear-gradient(135deg,#fff 0%,#FFF4DE 100%);padding:3.2mm 3.6mm}
+.pz .pic{flex:none;width:13mm;height:13mm}
+.pz.top .pic{width:18mm;height:18mm}
+.pz .body{flex:1;min-width:0}
+.rank{display:inline-flex;align-items:center;gap:1.2mm;font-weight:800;font-size:2.9mm;color:#fff;background:var(--bur);border-radius:5mm;padding:.6mm 2.4mm .6mm 1.6mm;white-space:nowrap}
+.rank svg{width:3.6mm;height:3mm}
+.pz.top .rank{font-size:3.4mm;background:linear-gradient(90deg,var(--bur),#A82A4C)}
+.pz .n1{font-weight:900;font-size:4.5mm;line-height:1.2;color:var(--bur-d);margin-top:1.1mm;white-space:nowrap}
+.pz.top .n1{font-size:7.4mm}
+.pz .n1 small{display:block;font-weight:700;font-size:2.9mm;color:var(--bur)}
+.pz .n2{font-weight:500;font-size:2.8mm;line-height:1.38;margin-top:.6mm;white-space:nowrap}
+.pz.top .n2{font-size:3mm}
+.qty{flex:none;text-align:center;border-left:.3mm solid var(--pink);padding-left:2.4mm;min-width:11mm}
+.qty b{display:block;font-weight:900;font-size:8mm;line-height:1;color:var(--bur)}
+.pz.top .qty b{font-size:11mm}
+.qty span{display:block;font-weight:700;font-size:2.2mm;line-height:1.25;color:var(--gold);margin-top:.8mm;white-space:nowrap}
+
+/* ───── 하단 안내 ───── */
+.foot{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:.3mm 4mm;border-top:.3mm solid var(--gold-l);padding-top:2.2mm;font-weight:500;font-size:2.75mm;line-height:1.4;color:var(--bur-d)}
+.foot div::before{content:"※ ";color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="page">
+<svg class="dots" viewBox="0 0 216 303" aria-hidden="true">
+  <g fill="#F4B9C6" opacity=".55"><circle cx="14" cy="22" r="2.6"/><circle cx="201" cy="18" r="3.2"/><circle cx="24" cy="74" r="1.6"/><circle cx="196" cy="66" r="1.8"/><circle cx="8" cy="112" r="2.2"/><circle cx="208" cy="104" r="2.4"/></g>
+  <g fill="#EBD49A" opacity=".8"><circle cx="30" cy="12" r="1.5"/><circle cx="186" cy="30" r="1.4"/><circle cx="10" cy="50" r="1.3"/><circle cx="206" cy="48" r="1.6"/><circle cx="20" cy="96" r="1.2"/><circle cx="198" cy="86" r="1.2"/></g>
+</svg>
+
+<div class="trim">
+
+  <!-- ══ 1. 타이틀 ══ -->
+  <div class="brand"><i></i><span>DIORE CLINIC</span><i></i></div>
+  <h1>SNS<br>LUCKY DRAW</h1>
+
+  <div class="winrow">
+    <!-- 토끼 캐릭터: 원본 일러스트 파일 입수 시 교체 -->
+    <svg class="char" viewBox="0 0 120 140">
+      <g stroke="#E3A0B1" stroke-width="2.2" fill="#fff">
+        <ellipse cx="42" cy="32" rx="11.5" ry="29" transform="rotate(-10 42 32)"/>
+        <ellipse cx="78" cy="32" rx="11.5" ry="29" transform="rotate(10 78 32)"/>
+      </g>
+      <ellipse cx="42" cy="34" rx="5.2" ry="19" transform="rotate(-10 42 34)" fill="#F7CFD8"/>
+      <ellipse cx="78" cy="34" rx="5.2" ry="19" transform="rotate(10 78 34)" fill="#F7CFD8"/>
+      <ellipse cx="60" cy="124" rx="28" ry="20" fill="#fff" stroke="#E3A0B1" stroke-width="2.2"/>
+      <ellipse cx="60" cy="78" rx="41" ry="34" fill="#fff" stroke="#E3A0B1" stroke-width="2.2"/>
+      <g fill="none" stroke="#64102A" stroke-width="2.8" stroke-linecap="round">
+        <path d="M40 77q6-7 12 0"/><path d="M68 77q6-7 12 0"/>
+        <path d="M54 90q3 4.5 6 0q3 4.5 6 0" stroke-width="2.2"/>
+      </g>
+      <ellipse cx="60" cy="86" rx="3.2" ry="2.3" fill="#E58AA0"/>
+      <ellipse cx="33" cy="89" rx="7.5" ry="4.6" fill="#F9C3CF"/><ellipse cx="87" cy="89" rx="7.5" ry="4.6" fill="#F9C3CF"/>
+      <circle cx="60" cy="120" r="14" fill="#FFF9F2" stroke="#C29A45" stroke-width="2"/>
+      <path d="M46 120a14 14 0 0 1 28 0z" fill="#8A1838" stroke="#C29A45" stroke-width="2"/>
+      <circle cx="43" cy="119" r="6.5" fill="#fff" stroke="#E3A0B1" stroke-width="2"/>
+      <circle cx="77" cy="119" r="6.5" fill="#fff" stroke="#E3A0B1" stroke-width="2"/>
+    </svg>
+
+    <div class="win">100<b>%</b> WIN<b>!</b></div>
+
+    <!-- 가챠 일러스트: 원본 일러스트 파일 입수 시 교체 -->
+    <svg class="char" viewBox="0 0 120 150">
+      <defs><clipPath id="g"><circle cx="60" cy="50" r="39"/></clipPath></defs>
+      <circle cx="60" cy="50" r="41" fill="#FFF7F9" stroke="#C29A45" stroke-width="3.2"/>
+      <g clip-path="url(#g)" stroke="#fff" stroke-width="1.4">
+        <circle cx="34" cy="76" r="12" fill="#F4A9BA"/><circle cx="58" cy="80" r="12" fill="#EBD49A"/><circle cx="83" cy="76" r="12" fill="#8A1838"/>
+        <circle cx="45" cy="58" r="12" fill="#FDEDF1" stroke="#F4A9BA"/><circle cx="70" cy="58" r="12" fill="#F7CFD8"/><circle cx="93" cy="55" r="11" fill="#EBD49A"/>
+        <circle cx="26" cy="54" r="11" fill="#C96A84"/><circle cx="57" cy="38" r="11" fill="#EBD49A"/><circle cx="80" cy="37" r="10" fill="#F4A9BA"/><circle cx="37" cy="36" r="10" fill="#8A1838"/>
+      </g>
+      <path d="M32 26q8-11 20-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <rect x="27" y="92" width="66" height="46" rx="7" fill="#8A1838"/>
+      <rect x="21" y="87" width="78" height="10" rx="5" fill="#C29A45"/>
+      <circle cx="60" cy="112" r="9.5" fill="#EBD49A" stroke="#C29A45" stroke-width="2"/>
+      <rect x="57.6" y="104" width="4.8" height="16" rx="2.4" fill="#C29A45"/>
+      <rect x="46" y="125" width="28" height="9" rx="3" fill="#64102A"/>
+      <rect x="22" y="136" width="76" height="8" rx="4" fill="#C29A45"/>
+    </svg>
+  </div>
+
+  <!-- ══ 2. 4개 국어 안내 (운영 정책 확정 시 문구 수정) ══ -->
+  <div class="tags">
+    <div class="tag ko"><span class="chip">KOR</span>SNS 이벤트 참여하고 행운의 가챠에 도전하세요!</div>
+    <div class="tag en"><span class="chip">ENG</span>Join our SNS Lucky Draw!</div>
+    <div class="tag jp" lang="ja"><span class="chip">JPN</span>SNSイベントに参加してガチャに挑戦！</div>
+    <div class="tag cn" lang="zh-CN"><span class="chip">CHN</span>参与SNS活动，赢取幸运扭蛋机会！</div>
+  </div>
+
+  <!-- ══ 3. 참여 방법 ══ -->
+  <div class="sec"><h2>HOW TO JOIN</h2><p><span class="ko">참여 방법</span> · <span class="jp" lang="ja">参加方法</span> · <span class="cn" lang="zh-CN">参与方法</span></p><i></i></div>
+  <div class="steps">
+    <div class="step">
+      <span class="no">STEP 1</span>
+      <div class="ico">
+        <!-- QR 삽입 위치: 최종 이벤트 안내 페이지 QR로 교체 -->
+        <div class="qr">QR<small>SCAN</small></div>
+        <div class="sns">
+          <svg viewBox="0 0 24 24"><path d="{{ICON:siInstagram}}"/></svg>
+          <svg viewBox="0 0 24 24"><path d="{{ICON:siTiktok}}"/></svg>
+          <svg viewBox="0 0 24 24"><path d="{{ICON:siThreads}}"/></svg>
+        </div>
+      </div>
+      <div class="t1 ko">SNS 이벤트 확인</div>
+      <div class="t2"><span class="en">Check our SNS event</span><br><span class="jp" lang="ja">SNSイベントをチェック</span><br><span class="cn" lang="zh-CN">查看SNS活动</span></div>
+    </div>
+    <svg class="arrow" viewBox="0 0 11 15"><path d="M2 1.5l7 6-7 6" fill="none" stroke="#C29A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="step">
+      <span class="no">STEP 2</span>
+      <div class="ico">
+        <svg class="big" viewBox="0 0 70 70">
+          <rect x="17" y="4" width="32" height="60" rx="6" fill="#FDEDF1" stroke="#8A1838" stroke-width="2.6"/>
+          <rect x="28" y="8" width="10" height="2.6" rx="1.3" fill="#8A1838"/>
+          <path d="M33 44c-9-6-12-10-12-14.5a6 6 0 0 1 12-2a6 6 0 0 1 12 2C45 34 42 38 33 44z" fill="#E58AA0"/>
+          <circle cx="52" cy="52" r="13" fill="#8A1838" stroke="#fff" stroke-width="2.4"/>
+          <path d="M45.5 52.5l4.6 4.6 8.6-9.4" fill="none" stroke="#EBD49A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="t1 ko">참여 조건 완료</div>
+      <div class="t2"><span class="en">Complete the entry steps</span><br><span class="jp" lang="ja">参加条件をクリア</span><br><span class="cn" lang="zh-CN">完成参与条件</span></div>
+    </div>
+    <svg class="arrow" viewBox="0 0 11 15"><path d="M2 1.5l7 6-7 6" fill="none" stroke="#C29A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="step">
+      <span class="no">STEP 3</span>
+      <div class="ico">
+        <svg class="big" viewBox="0 0 80 70">
+          <path d="M18 30a22 22 0 0 1 44 0z" fill="#8A1838" stroke="#C29A45" stroke-width="2.6" transform="rotate(-14 40 30) translate(0 -5)"/>
+          <path d="M18 40a22 22 0 0 0 44 0z" fill="#FFF9F2" stroke="#C29A45" stroke-width="2.6"/>
+          <path d="M40 25l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7-5.9-3.7-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.5z" fill="#EBD49A" stroke="#C29A45" stroke-width="1.2" stroke-linejoin="round"/>
+          <g fill="#E58AA0"><circle cx="9" cy="22" r="2.6"/><circle cx="72" cy="30" r="2.2"/><circle cx="68" cy="10" r="1.8"/></g>
+          <g fill="#C29A45"><circle cx="13" cy="42" r="1.8"/><circle cx="74" cy="46" r="1.6"/></g>
+        </svg>
+      </div>
+      <div class="t1 ko">참여 확인 후 가챠 뽑기</div>
+      <div class="t2"><span class="en">Get verified &amp; draw!</span><br><span class="jp" lang="ja">参加確認後、ガチャを回そう！</span><br><span class="cn" lang="zh-CN">确认参与后，开始扭蛋！</span></div>
+    </div>
+  </div>
+
+  <!-- ══ 4. 경품 (기존 안내판의 순위·수량·경품 그대로) ══ -->
+  <div class="sec"><h2>PRIZES</h2><p><span class="ko">경품</span> · <span class="jp" lang="ja">景品</span> · <span class="cn" lang="zh-CN">奖品</span></p><i></i></div>
+  <div class="prizes">
+    <div class="pz top">
+      <svg class="pic" viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="20" rx="3" fill="#fff" stroke="#8A1838" stroke-width="2"/><rect x="11" y="9" width="18" height="11" rx="1.5" fill="#F7CFD8"/><path d="M17 25h6v6h-6z" fill="#8A1838"/><rect x="9" y="31" width="22" height="4.5" rx="2.2" fill="#C29A45"/></svg>
+      <div class="body">
+        <span class="rank"><svg viewBox="0 0 18 15"><path d="M1 13.5h16L18 3l-5 4-4-6-4 6-5-4z" fill="#EBD49A"/></svg>1위 · 1st Prize</span>
+        <div class="n1 ko">울쎄라 100샷</div>
+        <div class="n2"><span class="en">Ulthera 100 shots</span><br><span class="jp" lang="ja">ウルセラ 100ショット</span> · <span class="cn" lang="zh-CN">Ulthera 100发</span></div>
+      </div>
+      <div class="qty"><b>1</b><span>수량 · Qty<br>数量</span></div>
+    </div>
+    <div class="pz top">
+      <svg class="pic" viewBox="0 0 40 40"><rect x="10" y="4" width="20" height="27" rx="3" fill="#fff" stroke="#8A1838" stroke-width="2"/><rect x="14" y="8" width="12" height="8" rx="1.5" fill="#F7CFD8"/><circle cx="20" cy="23" r="3" fill="#8A1838"/><rect x="7" y="31" width="26" height="4.5" rx="2.2" fill="#C29A45"/></svg>
+      <div class="body">
+        <span class="rank"><svg viewBox="0 0 18 15"><path d="M1 13.5h16L18 3l-5 4-4-6-4 6-5-4z" fill="#E4E4E4"/></svg>2위 · 2nd Prize</span>
+        <div class="n1 ko">온다 50kJ</div>
+        <div class="n2"><span class="en">Onda 50 kJ</span><br><span class="jp" lang="ja">オンダ 50kJ</span> · <span class="cn" lang="zh-CN">Onda 50kJ</span></div>
+      </div>
+      <div class="qty"><b>3</b><span>수량 · Qty<br>数量</span></div>
+    </div>
+
+    <div class="pz s3">
+      <div class="body">
+        <span class="rank"><svg viewBox="0 0 18 15"><path d="M1 13.5h16L18 3l-5 4-4-6-4 6-5-4z" fill="#E0B07A"/></svg>3위 · 3rd</span>
+        <div class="n1 ko">리쥬더마</div>
+        <div class="n2"><span class="en">Rejuderma</span><br><span class="jp" lang="ja">リジュダーマ</span></div>
+      </div>
+      <div class="qty"><b>7</b><span>수량 · Qty<br>数量</span></div>
+    </div>
+    <div class="pz s5">
+      <div class="body">
+        <span class="rank">4위 · 4th</span>
+        <div class="n1 ko">코어톡스 보톡스<small>(주름 1부위)</small></div>
+        <div class="n2"><span class="en">Coretox Botox (1 wrinkle area)</span><br><span class="jp" lang="ja">コアトックス（しわ1部位）</span><br><span class="cn" lang="zh-CN">Coretox 肉毒素（1个皱纹部位）</span></div>
+      </div>
+      <div class="qty"><b>20</b><span>수량 · Qty<br>数量</span></div>
+    </div>
+    <div class="pz">
+      <div class="body">
+        <span class="rank">5위 · 5th</span>
+        <div class="n1 ko">마스크팩 1장</div>
+        <div class="n2"><span class="en">1 Sheet Mask</span><br><span class="jp" lang="ja">シートマスク 1枚</span> · <span class="cn" lang="zh-CN">面膜 1片</span></div>
+      </div>
+      <div class="qty"><b>70</b><span>수량 · Qty<br>数量</span></div>
+    </div>
+  </div>
+
+  <!-- ══ 5. 하단 안내 ══ -->
+  <div class="foot">
+    <div class="ko">자세한 참여 조건은 QR 코드에서 확인해 주세요.</div>
+    <div class="en">Scan the QR code for full entry details.</div>
+    <div class="jp" lang="ja">詳しい参加条件はQRコードでご確認ください。</div>
+    <div class="cn" lang="zh-CN">详细参与条件请扫描二维码查看。</div>
+  </div>
+
+</div>
+</div>
+</body>
+</html>
