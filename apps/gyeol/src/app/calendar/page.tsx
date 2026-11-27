@@ -2,9 +2,12 @@
 
 import { useMemo, useState } from "react";
 import Gate from "@/components/Gate";
+import Manse from "@/components/Manse";
+import { Segment } from "@/components/ui";
 import { Fortune, fortuneFor, todayKST } from "@/lib/fortune";
 import { Profile, Saju, pillarHanja, pillarKo } from "@/lib/saju";
 
+const MODES = ["내 운세", "만세력"] as const;
 const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 
 const Chevron = ({ flip }: { flip?: boolean }) => (
@@ -110,6 +113,16 @@ function Month({ me, saju }: { me: Profile; saju: Saju }) {
   );
 }
 
+function Calendar({ me, saju }: { me: Profile; saju: Saju }) {
+  const [mode, setMode] = useState<(typeof MODES)[number]>("내 운세");
+  return (
+    <div className="space-y-3">
+      <Segment value={mode} options={MODES} onChange={setMode} />
+      {mode === "내 운세" ? <Month me={me} saju={saju} /> : <Manse />}
+    </div>
+  );
+}
+
 export default function CalendarPage() {
-  return <Gate>{(me, saju) => <Month me={me} saju={saju} />}</Gate>;
+  return <Gate>{(me, saju) => <Calendar me={me} saju={saju} />}</Gate>;
 }

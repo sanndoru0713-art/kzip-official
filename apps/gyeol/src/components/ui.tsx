@@ -1,4 +1,29 @@
 /** 여러 화면에서 함께 쓰는 작은 UI 조각 */
+import { ELEMENT_COLORS, ELEMENT_TINTS } from "@/lib/saju";
+
+/** 오행 색 타일에 담은 간지 한 글자 */
+export function Glyph({ hanja, ko, el, sub }: { hanja: string; ko: string; el: number; sub?: string }) {
+  return (
+    <div className="rounded-[0.875rem] py-3.5 text-center" style={{ background: ELEMENT_TINTS[el] }}>
+      <p className="text-[28px] font-semibold leading-none" style={{ color: ELEMENT_COLORS[el] }}>{hanja}</p>
+      <p className="mt-2 text-sm font-semibold" style={{ color: ELEMENT_COLORS[el] }}>{ko}</p>
+      {sub && <p className="mt-0.5 text-xs text-sub">{sub}</p>}
+    </div>
+  );
+}
+
+/** 둘 중 하나를 고르는 토글 */
+export function Segment<T extends string>({ value, options, onChange }: { value: T; options: readonly T[]; onChange: (v: T) => void }) {
+  return (
+    <div className="flex rounded-[0.875rem] bg-line/70 p-1" role="tablist">
+      {options.map((t) => (
+        <button key={t} role="tab" aria-selected={value === t} onClick={() => onChange(t)} className={`h-11 flex-1 rounded-[0.625rem] text-[15px] font-semibold ${value === t ? "bg-card text-ink shadow-sm" : "text-sub"}`}>
+          {t}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function ScoreRing({ score, size = 112 }: { score: number; size?: number }) {
   const r = 52;

@@ -19,6 +19,8 @@ npm run dev
 | `src/lib/brand.ts` | 앱 이름·문구. 색상은 `src/app/globals.css`의 `@theme` |
 | `src/lib/saju.ts` | 만세력(양력·음력, 절입 시각, 한국 표준시·서머타임 이력, 출생지 평균태양시, 야자시), 십성, 지장간, 신강약, 억부용신 |
 | `src/lib/myeongri.ts` | 십이운성, 합충형파해, 신살, 공망, 격국, 대운·세운·월운, AI 상담용 사주 요약 |
+| `src/lib/manse.ts`, `src/components/Manse.tsx` | 만세력 조회(1900~2050): 일진, 한국 음력, 24절기 시각, 시간별 시주 |
+| `src/lib/lunar-kr.ts` | 한국 음력 변환(`korean-lunar-calendar`, 한국천문연구원 기준). 음력 생일 입력에도 사용 |
 | `src/lib/fortune.ts` | 일진 기반 오늘의 운세 점수와 문구 |
 | `src/lib/match.ts` | 일주·용신 중심 궁합 점수 |
 | `src/lib/store.ts` | 기기 내 저장(localStorage). 서버 DB 없음 |

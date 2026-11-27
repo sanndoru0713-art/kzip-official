@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Gate from "@/components/Gate";
 import ProfileForm from "@/components/ProfileForm";
-import { Bar, PageTitle } from "@/components/ui";
+import { Bar, Glyph, PageTitle, Segment } from "@/components/ui";
 import { BRAND } from "@/lib/brand";
 import { DAY_MASTER, ELEMENT_TIPS, STRENGTH_TEXT, TONE_TEXT, gyeokText, luckTheme, relationText } from "@/lib/copy";
 import {
@@ -173,16 +173,6 @@ function Summary({ saju }: { saju: Saju }) {
 
 // ── 사주표 ───────────────────────────────────────────────────
 
-function Glyph({ hanja, ko, el, god }: { hanja: string; ko: string; el: number; god: string }) {
-  return (
-    <div className="rounded-[0.875rem] py-3.5" style={{ background: ELEMENT_TINTS[el] }}>
-      <p className="text-[28px] font-semibold leading-none" style={{ color: ELEMENT_COLORS[el] }}>{hanja}</p>
-      <p className="mt-2 text-sm font-semibold" style={{ color: ELEMENT_COLORS[el] }}>{ko}</p>
-      <p className="mt-0.5 text-xs text-sub">{god}</p>
-    </div>
-  );
-}
-
 function Table({ saju }: { saju: Saju }) {
   const cols: { label: string; p: Pillar | null; self?: boolean }[] = [
     { label: "시", p: saju.hour },
@@ -206,8 +196,8 @@ function Table({ saju }: { saju: Saju }) {
               <p className={`text-sm ${c.self ? "font-bold text-ink" : "text-sub"}`}>{c.label}</p>
               {c.p ? (
                 <>
-                  <Glyph hanja={STEMS[c.p.stem]} ko={STEMS_KO[c.p.stem]} el={stemElement(c.p.stem)} god={c.self ? "나" : TEN_GODS[tenGodOfStem(saju.day.stem, c.p.stem)]} />
-                  <Glyph hanja={BRANCHES[c.p.branch]} ko={BRANCHES_KO[c.p.branch]} el={branchElement(c.p.branch)} god={TEN_GODS[tenGodOfBranch(saju.day.stem, c.p.branch)]} />
+                  <Glyph hanja={STEMS[c.p.stem]} ko={STEMS_KO[c.p.stem]} el={stemElement(c.p.stem)} sub={c.self ? "나" : TEN_GODS[tenGodOfStem(saju.day.stem, c.p.stem)]} />
+                  <Glyph hanja={BRANCHES[c.p.branch]} ko={BRANCHES_KO[c.p.branch]} el={branchElement(c.p.branch)} sub={TEN_GODS[tenGodOfBranch(saju.day.stem, c.p.branch)]} />
                 </>
               ) : (
                 <div className="flex h-[13.5rem] items-center justify-center rounded-[0.875rem] bg-fill text-sm text-sub">모름</div>
@@ -440,13 +430,7 @@ function Chart({ me, saju }: { me: Profile; saju: Saju }) {
         }
       />
 
-      <div className="flex rounded-[0.875rem] bg-line/70 p-1" role="tablist">
-        {TABS.map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`h-11 flex-1 rounded-[0.625rem] text-[15px] font-semibold ${tab === t ? "bg-card text-ink shadow-sm" : "text-sub"}`}>
-            {t}
-          </button>
-        ))}
-      </div>
+      <Segment value={tab} options={TABS} onChange={setTab} />
 
       {tab === "요약" && <Summary saju={saju} />}
       {tab === "사주표" && <Table saju={saju} />}

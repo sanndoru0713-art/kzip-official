@@ -1,4 +1,5 @@
 import { Lunar, Solar } from "lunar-typescript";
+import { lunarToSolarKR } from "./lunar-kr";
 
 export const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
 export const STEMS_KO = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
@@ -302,10 +303,10 @@ export function computeSaju(p: Profile): Saju {
   let sm = p.month;
   let sd = p.day;
   if (p.calendar === "lunar") {
-    const solar = Lunar.fromYmd(p.year, p.leap ? -p.month : p.month, p.day).getSolar();
-    sy = solar.getYear();
-    sm = solar.getMonth();
-    sd = solar.getDay();
+    const solar = lunarToSolarKR(p.year, p.month, p.day, p.leap);
+    sy = solar.year;
+    sm = solar.month;
+    sd = solar.day;
   }
   const check = new Date(Date.UTC(sy, sm - 1, sd));
   if (check.getUTCFullYear() !== sy || check.getUTCMonth() !== sm - 1 || check.getUTCDate() !== sd) {
