@@ -47,10 +47,10 @@ export default function Home() {
               <ScoreRing score={f.total} />
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <p className="text-[13px] font-medium text-sub">오늘의 총운</p>
+                  <p className="text-sm font-medium text-sub">오늘의 총운</p>
                   {f.mark && (
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                         f.mark === "길" ? "bg-primary-soft text-primary" : "bg-warn/10 text-warn"
                       }`}
                     >
@@ -94,7 +94,7 @@ export default function Home() {
                   ["방향", luck.direction],
                 ].map(([k, v]) => (
                   <div key={k} className="rounded-2xl bg-fill py-3">
-                    <dt className="text-[11px] text-sub">{k}</dt>
+                    <dt className="text-xs text-sub">{k}</dt>
                     <dd className="mt-0.5 text-[15px] font-semibold">{v}</dd>
                   </div>
                 ))}
@@ -103,7 +103,7 @@ export default function Home() {
 
             <Link href="/chat" className="card flex items-center justify-between !bg-ink text-white active:opacity-90">
               <span>
-                <span className="block text-[13px] text-white/60">고민이 있다면</span>
+                <span className="block text-sm text-white/60">고민이 있다면</span>
                 <span className="mt-0.5 block text-[17px] font-semibold">{BRAND.counselor}에게 물어보기</span>
               </span>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

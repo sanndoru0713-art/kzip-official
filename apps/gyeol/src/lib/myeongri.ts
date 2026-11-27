@@ -267,6 +267,8 @@ export function currentLuck(now = Date.now()): { year: Pillar; month: Pillar; sa
 
 export type LuckReading = {
   pillar: Pillar;
+  /** 천간 십성 인덱스 (0~9) */
+  god: number;
   stemGod: string;
   branchGod: string;
   stage: string;
@@ -291,6 +293,7 @@ export function readLuck(s: Saju, luck: Pillar): LuckReading {
   const tone = el === s.yong.yong ? "용신" : el === s.yong.hee ? "희신" : el === s.yong.gi ? "기신" : null;
   return {
     pillar: luck,
+    god: tenGodOfStem(dm, luck.stem),
     stemGod: TEN_GODS[tenGodOfStem(dm, luck.stem)],
     branchGod: TEN_GODS[tenGodOfBranch(dm, luck.branch)],
     stage: twelveStage(dm, luck.branch),

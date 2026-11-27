@@ -76,7 +76,7 @@ function Chat({ me }: { me: Profile }) {
         right={
           history.length > 0 && !busy ? (
             <button
-              className="rounded-full bg-card px-3.5 py-2 text-[13px] font-medium text-body"
+              className="rounded-full bg-card px-3.5 py-2 text-sm font-medium text-body"
               onClick={() => {
                 if (window.confirm("상담 기록을 모두 지울까요?")) setHistory([]);
               }}
@@ -89,7 +89,7 @@ function Chat({ me }: { me: Profile }) {
 
       {shown.length === 0 && !busy ? (
         <div className="space-y-2">
-          <p className="px-1 pb-1 text-[13px] font-medium text-sub">이런 걸 물어보세요</p>
+          <p className="px-1 pb-1 text-sm font-medium text-sub">이런 걸 물어보세요</p>
           {SUGGESTIONS.map((s) => (
             <button key={s} className="card flex w-full items-center justify-between !rounded-2xl !px-5 !py-4 text-left text-[15px] active:bg-fill" onClick={() => send(s)}>
               {s}

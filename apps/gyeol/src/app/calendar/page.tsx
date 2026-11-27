@@ -63,7 +63,7 @@ function Month({ me, saju }: { me: Profile; saju: Saju }) {
                   : "text-ink";
             return (
               <button key={d} onClick={() => setSelected(d)} aria-pressed={on} aria-label={`${d}일 ${f.total}점`} className="flex flex-col items-center gap-1 py-1">
-                <span className={`text-[11px] ${isToday(d) ? "font-bold text-primary" : "text-sub"}`}>{isToday(d) ? "오늘" : d}</span>
+                <span className={`text-xs ${isToday(d) ? "font-bold text-primary" : "text-sub"}`}>{isToday(d) ? "오늘" : d}</span>
                 <span className={`flex h-10 w-10 items-center justify-center rounded-full text-[15px] font-semibold tabular-nums ${tone}`}>{f.total}</span>
               </button>
             );
@@ -77,14 +77,14 @@ function Month({ me, saju }: { me: Profile; saju: Saju }) {
 
       {picked ? (
         <section className="card">
-          <p className="text-[13px] text-sub">
+          <p className="text-sm text-sub">
             {ym.month}월 {picked.date.day}일 · {pillarKo(picked.dayPillar)}일 {pillarHanja(picked.dayPillar)} · {picked.tenGod}
           </p>
           <p className="mt-2 text-[17px] font-semibold leading-snug">{picked.headline}</p>
           <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
             {[["커리어", picked.career], ["금전", picked.money], ["연애", picked.love]].map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-fill py-3">
-                <dt className="text-[11px] text-sub">{k}</dt>
+                <dt className="text-xs text-sub">{k}</dt>
                 <dd className="mt-0.5 text-lg font-bold tabular-nums">{v}</dd>
               </div>
             ))}

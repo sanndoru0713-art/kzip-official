@@ -82,12 +82,12 @@ function Match({ saju }: { me: Profile; saju: Saju }) {
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5">
                   <span className="truncate text-[17px] font-semibold">{p.name}</span>
-                  {p.relation && <span className="shrink-0 rounded-full bg-fill px-2 py-0.5 text-[11px] text-body">{p.relation}</span>}
+                  {p.relation && <span className="shrink-0 rounded-full bg-fill px-2 py-0.5 text-xs text-body">{p.relation}</span>}
                   {i === 0 && ranked.length > 1 && (
-                    <span className="shrink-0 rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-semibold text-primary">1위</span>
+                    <span className="shrink-0 rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">1위</span>
                   )}
                 </span>
-                <span className="mt-0.5 block truncate text-[13px] text-sub">{r.summary}</span>
+                <span className="mt-0.5 block truncate text-sm text-sub">{r.summary}</span>
               </span>
               <span className="text-[26px] font-bold tabular-nums tracking-tight">{r.score}</span>
             </button>
@@ -106,7 +106,7 @@ function Match({ saju }: { me: Profile; saju: Saju }) {
                   ))}
                 </ul>
                 <button
-                  className="mt-4 text-[13px] text-sub underline underline-offset-4"
+                  className="mt-4 text-sm text-sub underline underline-offset-4"
                   onClick={() => {
                     if (window.confirm(`${p.name} 님을 목록에서 삭제할까요?`)) setPeople(people.filter((x) => x.id !== p.id));
                   }}

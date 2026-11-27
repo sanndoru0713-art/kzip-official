@@ -36,7 +36,7 @@ function Segment<T extends string>({ value, options, onChange }: { value: T; opt
 }
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <span className="mb-2 block text-[13px] font-medium text-body">{children}</span>
+  <span className="mb-2 block text-sm font-medium text-body">{children}</span>
 );
 
 export default function ProfileForm({ initial, withRelation, submitLabel, onSubmit, onCancel }: Props) {
