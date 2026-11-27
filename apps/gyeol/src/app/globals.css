@@ -2,16 +2,16 @@
 
 /* 색상·서체는 여기서만 바꾸면 앱 전체에 반영됩니다. */
 @theme {
-  --color-bg: #f6f0e6;
-  --color-card: #fffdf9;
-  --color-ink: #2b231c;
-  --color-body: #4d4238;
-  --color-sub: #7d6e60;
-  --color-line: #e9dfd1;
-  --color-fill: #f4ede2;
-  --color-primary: #cf6342;
-  --color-primary-soft: #f9e5d9;
-  --color-warn: #c2413b;
+  --color-bg: #f3eee6;
+  --color-card: #fffefb;
+  --color-ink: #231b15;
+  --color-body: #4a3f36;
+  --color-sub: #7a6d61;
+  --color-line: #e6ddd0;
+  --color-fill: #f2ebe0;
+  --color-primary: #8f6b43;
+  --color-primary-soft: #efe3d0;
+  --color-warn: #b4483c;
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
 }

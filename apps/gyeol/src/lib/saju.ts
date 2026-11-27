@@ -14,8 +14,8 @@ const hasBatchim = (el: number) => el === 0 || el === 3;
 export const elWith = (el: number) => ELEMENTS[el] + (hasBatchim(el) ? "과" : "와");
 export const elSubj = (el: number) => ELEMENTS[el] + (hasBatchim(el) ? "이" : "가");
 export const ELEMENTS_HANJA = ["木", "火", "土", "金", "水"];
-export const ELEMENT_COLORS = ["#2F8F6B", "#E5484D", "#C2902E", "#7C7C85", "#3E6FD8"];
-export const ELEMENT_TINTS = ["#EAF4EF", "#FCECEC", "#F8F1E1", "#F0F0F2", "#EAF0FB"];
+export const ELEMENT_COLORS = ["#3F7D62", "#B8503F", "#A8823A", "#7B746C", "#3F6198"];
+export const ELEMENT_TINTS = ["#E6EFE8", "#F6E6E1", "#F3EBD8", "#EDEAE5", "#E4EAF3"];
 const BRANCH_ELEMENT = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
 
 /**

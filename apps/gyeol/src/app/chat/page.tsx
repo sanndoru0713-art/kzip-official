@@ -35,6 +35,15 @@ function List() {
           </Link>
         );
       })}
+      <Link href="/books" className="card flex items-center justify-between active:bg-fill">
+        <span>
+          <span className="block text-sm text-sub">한 권으로 깊이 읽고 싶다면</span>
+          <span className="mt-0.5 block text-[17px] font-semibold">풀이집 보기</span>
+        </span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-sub" aria-hidden>
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </Link>
       <p className="px-2 text-xs leading-relaxed text-sub">답변을 받았을 때만 코인이 차감됩니다. 대화는 상담가별로 이 기기에 저장됩니다.</p>
     </div>
   );

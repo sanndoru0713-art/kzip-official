@@ -6,7 +6,7 @@ import type { Profile } from "./saju";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
-export const KEYS = { me: "gyeol.me", people: "gyeol.people", chat: "gyeol.chat", wallet: "gyeol.wallet" } as const;
+export const KEYS = { me: "gyeol.me", people: "gyeol.people", chat: "gyeol.chat", wallet: "gyeol.wallet", books: "gyeol.books" } as const;
 
 /** localStorage에 저장되는 상태. ready가 true가 된 뒤에 값을 신뢰하세요. */
 export function useLocal<T>(key: string, initial: T) {
@@ -82,6 +82,10 @@ export function useWallet(today: string) {
   const add = (coins: number) => save({ ...wallet, coins: wallet.coins + coins });
   return { wallet, ready, freeLeft, canAsk, charge, add };
 }
+
+export type OwnedBook = { purchasedAt: string; year: number; chapters: (string | null)[] };
+/** 구매한 풀이집과 생성된 본문. 지갑과 마찬가지로 지금은 기기에만 저장합니다. */
+export const useBooks = () => useLocal<Record<string, OwnedBook>>(KEYS.books, {});
 
 const STORE_EVENT = "gyeol-store";
 

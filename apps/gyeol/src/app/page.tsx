@@ -100,15 +100,16 @@ export default function Home() {
               </dl>
             </section>
 
-            <Link href="/chat" className="card flex items-center justify-between !bg-ink text-white active:opacity-90">
-              <span>
+            <div className="grid grid-cols-2 gap-3">
+              <Link href="/chat" className="card !bg-ink text-white active:opacity-90">
                 <span className="block text-sm text-white/60">고민이 있다면</span>
-                <span className="mt-0.5 block text-[17px] font-semibold">상담가에게 물어보기</span>
-              </span>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M9 6l6 6-6 6" />
-              </svg>
-            </Link>
+                <span className="mt-0.5 block text-[17px] font-semibold">상담가에게 묻기</span>
+              </Link>
+              <Link href="/books" className="card active:bg-fill">
+                <span className="block text-sm text-sub">깊이 알고 싶다면</span>
+                <span className="mt-0.5 block text-[17px] font-semibold">풀이집 보기</span>
+              </Link>
+            </div>
           </div>
         );
       }}

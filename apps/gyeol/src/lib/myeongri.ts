@@ -302,6 +302,16 @@ export function readLuck(s: Saju, luck: Pillar): LuckReading {
   };
 }
 
+/** 한 해 열두 달의 월운 (그 해 2월부터 다음 해 1월까지, 절기 기준) */
+export function monthsOfYear(s: Saju, year: number): { label: string; reading: LuckReading }[] {
+  return Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(Date.UTC(year, 1 + i, 15, 3));
+    const gz = lunarAt(d.getTime()).getEightChar().getMonth();
+    const pillar = { stem: STEMS.indexOf(gz[0]), branch: BRANCHES.indexOf(gz[1]) };
+    return { label: `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월`, reading: readLuck(s, pillar) };
+  });
+}
+
 /** 현재 대운 (없으면 아직 대운 전) */
 export function currentDaeun(info: DaeunInfo, s: Saju, now = Date.now()): Daeun | null {
   const age = (now - s.birthUTC) / YEAR_MS;
@@ -312,7 +322,7 @@ export function currentDaeun(info: DaeunInfo, s: Saju, now = Date.now()): Daeun 
 // ── AI 상담·화면 공용 요약 ─────────────────────────────────────
 
 const hiddenText = (branch: number) => HIDDEN_STEMS[branch].map(([stem]) => STEMS[stem]).join("");
-const luckText = (r: LuckReading) =>
+export const luckText = (r: LuckReading) =>
   `${pillarHanja(r.pillar)}(${pillarKo(r.pillar)}) — 천간 ${r.stemGod}, 지지 ${r.branchGod}, 십이운성 ${r.stage}` +
   (r.tone ? `, 천간이 ${r.tone} 오행` : "") +
   (r.relations.length ? `, 원국과: ${r.relations.join("; ")}` : "");
