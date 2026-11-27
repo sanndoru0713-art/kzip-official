@@ -1,6 +1,6 @@
 /** 여러 화면에서 함께 쓰는 작은 UI 조각 */
 
-export function ScoreRing({ score, size = 132 }: { score: number; size?: number }) {
+export function ScoreRing({ score, size = 112 }: { score: number; size?: number }) {
   const r = 52;
   const c = 2 * Math.PI * r;
   return (
@@ -19,7 +19,7 @@ export function ScoreRing({ score, size = 132 }: { score: number; size?: number 
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-[40px] font-bold leading-none tracking-tight">{score}</span>
+        <span className="text-4xl font-bold leading-none tracking-tight">{score}</span>
         <span className="mt-1 text-xs text-sub">점</span>
       </div>
     </div>
@@ -36,9 +36,9 @@ export function Bar({ value, color = "var(--color-primary)" }: { value: number; 
 
 export function PageTitle({ title, sub, right }: { title: string; sub?: string; right?: React.ReactNode }) {
   return (
-    <header className="mb-5 flex items-end justify-between px-1 pt-2">
+    <header className="mb-4 flex min-h-14 items-center justify-between px-1">
       <div>
-        <h1 className="text-[26px] font-bold leading-tight tracking-tight">{title}</h1>
+        <h1 className="text-2xl font-bold leading-tight tracking-tight">{title}</h1>
         {sub && <p className="mt-1.5 text-sm text-sub">{sub}</p>}
       </div>
       {right}

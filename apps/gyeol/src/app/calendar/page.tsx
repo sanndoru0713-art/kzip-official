@@ -35,8 +35,8 @@ function Month({ me, saju }: { me: Profile; saju: Saju }) {
 
   return (
     <div className="space-y-3">
-      <header className="flex items-center justify-between px-1 pb-2 pt-2">
-        <h1 className="text-[26px] font-bold tracking-tight">
+      <header className="mb-1 flex min-h-14 items-center justify-between px-1">
+        <h1 className="text-2xl font-bold tracking-tight">
           {ym.year}년 {ym.month}월
         </h1>
         <div className="flex gap-1.5">
@@ -45,7 +45,7 @@ function Month({ me, saju }: { me: Profile; saju: Saju }) {
         </div>
       </header>
 
-      <section className="card !px-3 !py-5">
+      <section className="card !px-2">
         <div className="grid grid-cols-7 text-center text-xs text-sub">
           {WEEK.map((w) => <div key={w} className="pb-3">{w}</div>)}
         </div>
@@ -83,9 +83,9 @@ function Month({ me, saju }: { me: Profile; saju: Saju }) {
           <p className="mt-2 text-[17px] font-semibold leading-snug">{picked.headline}</p>
           <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
             {[["커리어", picked.career], ["금전", picked.money], ["연애", picked.love]].map(([k, v]) => (
-              <div key={k} className="rounded-2xl bg-fill py-3">
+              <div key={k} className="rounded-[0.875rem] bg-fill py-3">
                 <dt className="text-xs text-sub">{k}</dt>
-                <dd className="mt-0.5 text-lg font-bold tabular-nums">{v}</dd>
+                <dd className="mt-0.5 text-[17px] font-bold tabular-nums">{v}</dd>
               </div>
             ))}
           </dl>

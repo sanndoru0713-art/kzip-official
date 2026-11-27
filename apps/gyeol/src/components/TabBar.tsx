@@ -44,7 +44,7 @@ export default function TabBar() {
               <Link
                 href={t.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium ${
+                className={`flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium ${
                   active ? "text-ink" : "text-sub"
                 }`}
               >

@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko">
       <body>
         <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
-          <main className="flex-1 px-5 pb-28 pt-6">{children}</main>
+          <main className="flex-1 px-4 pb-24 pt-4">{children}</main>
           <TabBar />
         </div>
       </body>

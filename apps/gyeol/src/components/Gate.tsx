@@ -14,13 +14,13 @@ export default function Gate({ children }: { children: (me: Profile, saju: Saju)
     return (
       <div className="pt-6">
         <p className="px-1 text-sm font-semibold text-primary">{BRAND.name}</p>
-        <h1 className="mt-2 px-1 text-[28px] font-bold leading-snug tracking-tight">
+        <h1 className="mt-2 px-1 text-2xl font-bold leading-snug tracking-tight">
           생년월일을 알려주시면
           <br />
           오늘의 흐름을 읽어 드려요
         </h1>
         <p className="mt-3 px-1 text-[15px] text-sub">입력한 정보는 이 기기에만 저장됩니다.</p>
-        <div className="card mt-7">
+        <div className="card mt-6">
           <ProfileForm submitLabel="시작하기" onSubmit={setMe} />
         </div>
       </div>

@@ -89,7 +89,7 @@ function Match({ saju }: { me: Profile; saju: Saju }) {
                 </span>
                 <span className="mt-0.5 block truncate text-sm text-sub">{r.summary}</span>
               </span>
-              <span className="text-[26px] font-bold tabular-nums tracking-tight">{r.score}</span>
+              <span className="text-2xl font-bold tabular-nums tracking-tight">{r.score}</span>
             </button>
             {on && (
               <div className="px-5 pb-5">

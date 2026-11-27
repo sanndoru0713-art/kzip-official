@@ -88,18 +88,18 @@ function Summary({ saju }: { saju: Saju }) {
       <section className="card">
         <H2>나는 어떤 사람?</H2>
         <div className="mt-4 flex items-center gap-4">
-          <div className="flex h-[4.5rem] w-[4.5rem] shrink-0 flex-col items-center justify-center rounded-3xl" style={{ background: ELEMENT_TINTS[el] }}>
+          <div className="flex h-[4.5rem] w-[4.5rem] shrink-0 flex-col items-center justify-center rounded-2xl" style={{ background: ELEMENT_TINTS[el] }}>
             <span className="text-[28px] font-semibold leading-none" style={{ color: ELEMENT_COLORS[el] }}>{STEMS[dm]}</span>
             <span className="mt-1 text-xs font-medium" style={{ color: ELEMENT_COLORS[el] }}>{STEMS_KO[dm]} · {ELEMENTS[el]}</span>
           </div>
-          <p className="text-[22px] font-bold leading-snug tracking-tight">{DAY_MASTER[dm].title}</p>
+          <p className="text-xl font-bold leading-snug tracking-tight">{DAY_MASTER[dm].title}</p>
         </div>
-        <p className="mt-4 text-base leading-relaxed text-body">{DAY_MASTER[dm].text}</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-body">{DAY_MASTER[dm].text}</p>
       </section>
 
       <section className="card">
         <H2>내 기운의 세기</H2>
-        <p className="mt-2 text-[22px] font-bold tracking-tight">{STRENGTH_TEXT[st.label].short}</p>
+        <p className="mt-2 text-xl font-bold tracking-tight">{STRENGTH_TEXT[st.label].short}</p>
         <div className="relative mt-5">
           <div className="h-2 rounded-full bg-fill" />
           <div className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-card bg-ink shadow" style={{ left: `${Math.max(4, Math.min(96, st.score))}%` }} />
@@ -109,20 +109,20 @@ function Summary({ saju }: { saju: Saju }) {
           <span>균형</span>
           <span>강함</span>
         </div>
-        <p className="mt-4 text-base leading-relaxed text-body">{STRENGTH_TEXT[st.label].text}</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-body">{STRENGTH_TEXT[st.label].text}</p>
       </section>
 
       <section className="card">
         <H2>나에게 필요한 기운</H2>
         <div className="mt-4 flex items-center gap-4">
-          <div className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-3xl text-[28px] font-bold" style={{ background: ELEMENT_TINTS[saju.yong.yong], color: ELEMENT_COLORS[saju.yong.yong] }}>
+          <div className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-2xl text-[28px] font-bold" style={{ background: ELEMENT_TINTS[saju.yong.yong], color: ELEMENT_COLORS[saju.yong.yong] }}>
             {ELEMENTS[saju.yong.yong]}
           </div>
-          <p className="text-base leading-relaxed text-body">
+          <p className="text-[15px] leading-relaxed text-body">
             <b className="text-ink">{tip.color}</b> 계열의 색, <b className="text-ink">{tip.direction}</b> 방향이 잘 맞아요.
           </p>
         </div>
-        <p className="mt-4 rounded-2xl bg-fill px-4 py-3.5 text-[15px] leading-relaxed text-body">
+        <p className="mt-4 rounded-[0.875rem] bg-fill px-4 py-3.5 text-[15px] leading-relaxed text-body">
           이런 걸 해 보세요: {tip.todo}
         </p>
         <More label="왜 그런가요?">
@@ -133,9 +133,9 @@ function Summary({ saju }: { saju: Saju }) {
               ["희신 (도움)", saju.yong.hee],
               ["기신 (주의)", saju.yong.gi],
             ].map(([k, v]) => (
-              <div key={k as string} className="rounded-2xl py-3" style={{ background: ELEMENT_TINTS[v as number] }}>
+              <div key={k as string} className="rounded-[0.875rem] py-3" style={{ background: ELEMENT_TINTS[v as number] }}>
                 <dt className="text-xs text-sub">{k}</dt>
-                <dd className="mt-0.5 text-lg font-bold" style={{ color: ELEMENT_COLORS[v as number] }}>{ELEMENTS[v as number]}</dd>
+                <dd className="mt-0.5 text-[17px] font-bold" style={{ color: ELEMENT_COLORS[v as number] }}>{ELEMENTS[v as number]}</dd>
               </div>
             ))}
           </dl>
@@ -150,8 +150,8 @@ function Summary({ saju }: { saju: Saju }) {
 
       <section className="card">
         <H2>타고난 틀</H2>
-        <p className="mt-2 text-[22px] font-bold tracking-tight">{g.name}</p>
-        <p className="mt-2 text-base leading-relaxed text-body">{gyeokText(g.name)}</p>
+        <p className="mt-2 text-xl font-bold tracking-tight">{g.name}</p>
+        <p className="mt-2 text-[15px] leading-relaxed text-body">{gyeokText(g.name)}</p>
       </section>
 
       {ss.length > 0 && (
@@ -175,9 +175,9 @@ function Summary({ saju }: { saju: Saju }) {
 
 function Glyph({ hanja, ko, el, god }: { hanja: string; ko: string; el: number; god: string }) {
   return (
-    <div className="rounded-2xl py-3.5" style={{ background: ELEMENT_TINTS[el] }}>
+    <div className="rounded-[0.875rem] py-3.5" style={{ background: ELEMENT_TINTS[el] }}>
       <p className="text-[28px] font-semibold leading-none" style={{ color: ELEMENT_COLORS[el] }}>{hanja}</p>
-      <p className="mt-2 text-[13px] font-semibold" style={{ color: ELEMENT_COLORS[el] }}>{ko}</p>
+      <p className="mt-2 text-sm font-semibold" style={{ color: ELEMENT_COLORS[el] }}>{ko}</p>
       <p className="mt-0.5 text-xs text-sub">{god}</p>
     </div>
   );
@@ -196,26 +196,26 @@ function Table({ saju }: { saju: Saju }) {
   const st = saju.strength;
   return (
     <>
-      <section className="card !px-4">
-        <div className="px-2">
+      <section className="card">
+        <div>
           <H2>사주팔자</H2>
         </div>
         <div className="mt-4 grid grid-cols-4 gap-2 text-center">
           {cols.map((c) => (
             <div key={c.label} className="space-y-2">
-              <p className={`text-[13px] ${c.self ? "font-bold text-ink" : "text-sub"}`}>{c.label}</p>
+              <p className={`text-sm ${c.self ? "font-bold text-ink" : "text-sub"}`}>{c.label}</p>
               {c.p ? (
                 <>
                   <Glyph hanja={STEMS[c.p.stem]} ko={STEMS_KO[c.p.stem]} el={stemElement(c.p.stem)} god={c.self ? "나" : TEN_GODS[tenGodOfStem(saju.day.stem, c.p.stem)]} />
                   <Glyph hanja={BRANCHES[c.p.branch]} ko={BRANCHES_KO[c.p.branch]} el={branchElement(c.p.branch)} god={TEN_GODS[tenGodOfBranch(saju.day.stem, c.p.branch)]} />
                 </>
               ) : (
-                <div className="flex h-[13.5rem] items-center justify-center rounded-2xl bg-fill text-sm text-sub">모름</div>
+                <div className="flex h-[13.5rem] items-center justify-center rounded-[0.875rem] bg-fill text-sm text-sub">모름</div>
               )}
             </div>
           ))}
         </div>
-        <div className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-1.5 px-2 text-[13px]">
+        <div className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-1.5 px-2 text-sm">
           {ELEMENTS.map((e, i) => (
             <span key={e} className="flex items-center gap-1.5 text-body">
               <i className="h-2.5 w-2.5 rounded-full" style={{ background: ELEMENT_COLORS[i] }} />
@@ -223,7 +223,7 @@ function Table({ saju }: { saju: Saju }) {
             </span>
           ))}
         </div>
-        <div className="px-2">
+        <div>
           <More label="지장간 · 십이운성 · 공망">
             <table className="w-full text-center text-[15px]">
               <tbody className="divide-y divide-line">
@@ -247,7 +247,7 @@ function Table({ saju }: { saju: Saju }) {
         <ul className="mt-4 space-y-4">
           {ELEMENTS.map((e, i) => (
             <li key={e} className="flex items-center gap-3">
-              <span className="w-5 text-base font-bold" style={{ color: ELEMENT_COLORS[i] }}>{e}</span>
+              <span className="w-5 text-[15px] font-bold" style={{ color: ELEMENT_COLORS[i] }}>{e}</span>
               <span className="flex-1"><Bar value={(saju.elements[i] / total) * 100} color={ELEMENT_COLORS[i]} /></span>
               <span className="w-10 text-right text-[15px] tabular-nums text-body">{saju.elements[i]}개</span>
             </li>
@@ -273,10 +273,10 @@ function Table({ saju }: { saju: Saju }) {
       <section className="card">
         <H2>글자들 사이의 관계</H2>
         {rel.length === 0 ? (
-          <p className="mt-3 text-base text-body">서로 크게 끌어당기거나 부딪히는 글자가 없어요.</p>
+          <p className="mt-3 text-[15px] text-body">서로 크게 끌어당기거나 부딪히는 글자가 없어요.</p>
         ) : (
           <>
-            <p className="mt-2 text-[22px] font-bold tracking-tight">
+            <p className="mt-2 text-xl font-bold tracking-tight">
               끌어당김 {rel.filter((r) => relationText(r.kind).good).length} · 부딪힘 {rel.filter((r) => !relationText(r.kind).good).length}
             </p>
             <More label="하나씩 보기">
@@ -287,7 +287,7 @@ function Table({ saju }: { saju: Saju }) {
                     <li key={i} className="flex items-start gap-3 py-3.5">
                       <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${t.good ? "bg-ink" : "bg-warn"}`} />
                       <div>
-                        <p className="text-base font-semibold">
+                        <p className="text-[15px] font-semibold">
                           {readKo(r.glyphs)} <span className="font-normal text-body">{r.kind.replace(/\(.+\)/, "")}</span>
                         </p>
                         <p className="mt-0.5 text-[15px] text-body">{t.text}</p>
@@ -326,20 +326,20 @@ function Flow({ me, saju }: { me: Profile; saju: Saju }) {
   return (
     <>
       <section className="card !px-0">
-        <div className="px-6">
+        <div className="px-5">
           <H2>{picked === cur ? "지금의 10년" : `${picked.startAge}세부터의 10년`}</H2>
-          <p className="mt-2 text-[22px] font-bold tracking-tight">{theme.key}의 시기</p>
+          <p className="mt-2 text-xl font-bold tracking-tight">{theme.key}의 시기</p>
           <p className="mt-1 text-sm text-sub">
             {picked.startYear}~{picked.endYear}년 · {pillarKo(picked.pillar)} 대운
           </p>
-          <p className="mt-3 text-base leading-relaxed text-body">{theme.text}</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-body">{theme.text}</p>
           {reading.tone && <p className="mt-3"><Tone tone={reading.tone} /></p>}
         </div>
-        <div className="mt-5 flex gap-2 overflow-x-auto px-6 pb-1">
+        <div className="mt-5 flex gap-2 overflow-x-auto px-5 pb-1">
           {info.list.slice(0, 9).map((d) => {
             const on = d === picked;
             return (
-              <button key={d.startYear} onClick={() => setPicked(d)} aria-pressed={on} className={`w-[4.75rem] shrink-0 rounded-2xl py-3 text-center ${on ? "bg-ink text-white" : "bg-fill"}`}>
+              <button key={d.startYear} onClick={() => setPicked(d)} aria-pressed={on} className={`w-[4.75rem] shrink-0 rounded-[0.875rem] py-3 text-center ${on ? "bg-ink text-white" : "bg-fill"}`}>
                 <p className={`text-xs ${on ? "text-white/70" : "text-sub"}`}>{d.startAge}세~</p>
                 <p className="mt-1 text-[17px] font-semibold">{pillarKo(d.pillar)}</p>
                 <p className={`mt-1 text-xs ${on ? "text-white/70" : d === cur ? "font-bold text-ink" : "text-sub"}`}>{d === cur ? "지금" : d.startYear}</p>
@@ -347,7 +347,7 @@ function Flow({ me, saju }: { me: Profile; saju: Saju }) {
             );
           })}
         </div>
-        <div className="px-6">
+        <div className="px-5">
           <More label="전문 정보">
             <p className="text-sm text-sub">
               {info.forward ? "순행" : "역행"} · 대운수 {info.number}
@@ -368,7 +368,7 @@ function Flow({ me, saju }: { me: Profile; saju: Saju }) {
               <li key={y} className="py-4">
                 <div className="flex items-center gap-3">
                   <span className="w-[3.25rem] shrink-0 text-[17px] font-bold tabular-nums">{y}</span>
-                  <span className="flex-1 text-base font-medium">{t.key}</span>
+                  <span className="flex-1 text-[15px] font-medium">{t.key}</span>
                   {i === 0 && <span className="rounded-full bg-fill px-2.5 py-1 text-xs font-semibold text-body">올해</span>}
                 </div>
                 <p className="mt-1 pl-[4rem] text-[15px] leading-relaxed text-body">{t.text}</p>
@@ -393,8 +393,8 @@ function Flow({ me, saju }: { me: Profile; saju: Saju }) {
 
       <section className="card">
         <H2>이번 달</H2>
-        <p className="mt-2 text-[22px] font-bold tracking-tight">{luckTheme(month.god).key}</p>
-        <p className="mt-2 text-base leading-relaxed text-body">{luckTheme(month.god).text}</p>
+        <p className="mt-2 text-xl font-bold tracking-tight">{luckTheme(month.god).key}</p>
+        <p className="mt-2 text-[15px] leading-relaxed text-body">{luckTheme(month.god).text}</p>
         {month.tone && <p className="mt-3"><Tone tone={month.tone} /></p>}
       </section>
     </>
@@ -440,9 +440,9 @@ function Chart({ me, saju }: { me: Profile; saju: Saju }) {
         }
       />
 
-      <div className="flex rounded-2xl bg-line/70 p-1" role="tablist">
+      <div className="flex rounded-[0.875rem] bg-line/70 p-1" role="tablist">
         {TABS.map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`h-11 flex-1 rounded-xl text-[15px] font-semibold ${tab === t ? "bg-card text-ink shadow-sm" : "text-sub"}`}>
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`h-11 flex-1 rounded-[0.625rem] text-[15px] font-semibold ${tab === t ? "bg-card text-ink shadow-sm" : "text-sub"}`}>
             {t}
           </button>
         ))}

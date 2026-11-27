@@ -31,19 +31,19 @@ export default function Home() {
         ];
         return (
           <div className="space-y-3">
-            <header className="flex items-center justify-between px-1 pb-2 pt-2">
+            <header className="mb-1 flex min-h-14 items-center justify-between px-1">
               <div>
                 <p className="text-sm text-sub">
                   {t.month}월 {t.day}일 {weekday}요일
                 </p>
-                <h1 className="mt-0.5 text-[22px] font-bold tracking-tight">{me.name}님의 오늘</h1>
+                <h1 className="mt-0.5 text-xl font-bold tracking-tight">{me.name}님의 오늘</h1>
               </div>
               <span className="rounded-full bg-card px-3 py-1.5 text-xs font-medium text-body">
                 {pillarKo(f.dayPillar)}일 <span className="text-sub">{pillarHanja(f.dayPillar)}</span>
               </span>
             </header>
 
-            <section className="card flex items-center gap-5">
+            <section className="card flex items-center gap-4">
               <ScoreRing score={f.total} />
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
@@ -62,7 +62,7 @@ export default function Home() {
               </div>
             </section>
 
-            <section className="card space-y-6">
+            <section className="card space-y-5">
               {rows.map((r) => (
                 <div key={r.label}>
                   <div className="flex items-baseline justify-between">
@@ -93,7 +93,7 @@ export default function Home() {
                   ["행운의 색", luck.color],
                   ["방향", luck.direction],
                 ].map(([k, v]) => (
-                  <div key={k} className="rounded-2xl bg-fill py-3">
+                  <div key={k} className="rounded-[0.875rem] bg-fill py-3">
                     <dt className="text-xs text-sub">{k}</dt>
                     <dd className="mt-0.5 text-[15px] font-semibold">{v}</dd>
                   </div>

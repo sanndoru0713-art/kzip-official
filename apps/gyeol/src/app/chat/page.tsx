@@ -91,7 +91,7 @@ function Chat({ me }: { me: Profile }) {
         <div className="space-y-2">
           <p className="px-1 pb-1 text-sm font-medium text-sub">이런 걸 물어보세요</p>
           {SUGGESTIONS.map((s) => (
-            <button key={s} className="card flex w-full items-center justify-between !rounded-2xl !px-5 !py-4 text-left text-[15px] active:bg-fill" onClick={() => send(s)}>
+            <button key={s} className="card flex w-full items-center justify-between !px-5 !py-4 text-left text-[15px] active:bg-fill" onClick={() => send(s)}>
               {s}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-sub" aria-hidden>
                 <path d="M9 6l6 6-6 6" />
@@ -125,12 +125,12 @@ function Chat({ me }: { me: Profile }) {
         </ol>
       )}
 
-      {error && <p role="alert" className="mt-4 rounded-2xl bg-warn/10 px-4 py-3.5 text-sm leading-relaxed text-warn">{error}</p>}
+      {error && <p role="alert" className="mt-4 rounded-[0.875rem] bg-warn/10 px-4 py-3.5 text-sm leading-relaxed text-warn">{error}</p>}
       <div ref={endRef} />
 
       <form
         className="fixed inset-x-0 z-10 bg-bg"
-        style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
+        style={{ bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
         onSubmit={(e) => {
           e.preventDefault();
           send(draft);

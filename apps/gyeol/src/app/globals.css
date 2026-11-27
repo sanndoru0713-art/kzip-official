@@ -60,19 +60,26 @@ button {
   opacity: 0.5;
 }
 
+/*
+ * 규격 (4px 그리드)
+ * 화면 좌우 여백 16 · 카드 안쪽 여백 20 · 카드 사이 12 · 카드 안 블록 사이 16~20
+ * 모서리: 카드 20 · 카드 안 타일/입력/버튼 14 · 칩 완전 둥글게
+ * 글자: 12 보조 · 14 라벨 · 15 본문 · 17 강조 · 20 카드 제목 · 24 화면 제목
+ * 누르는 요소 높이 44 이상
+ */
 .card {
   background: var(--color-card);
-  border-radius: 1.5rem;
-  padding: 1.5rem;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
 }
 
 .btn {
   display: flex;
-  height: 3.5rem;
+  height: 3.25rem;
   width: 100%;
   align-items: center;
   justify-content: center;
-  border-radius: 1rem;
+  border-radius: 0.875rem;
   background: var(--color-primary);
   font-weight: 600;
   color: #fff;
