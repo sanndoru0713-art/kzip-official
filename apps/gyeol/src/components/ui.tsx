@@ -1,4 +1,5 @@
 /** 여러 화면에서 함께 쓰는 작은 UI 조각 */
+import Link from "next/link";
 import { ELEMENT_COLORS, ELEMENT_TINTS } from "@/lib/saju";
 
 /** 오행 색 타일에 담은 간지 한 글자 */
@@ -86,9 +87,9 @@ export function Avatar({ name, color, size = 48 }: { name: string; color: number
 
 export function CoinPill({ coins }: { coins: number }) {
   return (
-    <a href="/shop" className="flex h-9 items-center gap-1.5 rounded-full bg-card px-3 text-sm font-semibold" aria-label={`보유 코인 ${coins}개, 충전하기`}>
+    <Link href="/shop" className="flex h-9 items-center gap-1.5 rounded-full bg-card px-3 text-sm font-semibold" aria-label={`보유 코인 ${coins}개, 충전하기`}>
       <span className="flex h-4 w-4 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white">C</span>
       <span className="tabular-nums">{coins}</span>
-    </a>
+    </Link>
   );
 }

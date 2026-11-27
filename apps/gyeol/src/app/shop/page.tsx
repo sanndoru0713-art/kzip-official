@@ -5,10 +5,9 @@ import { useState } from "react";
 import Gate from "@/components/Gate";
 import { PACKS } from "@/lib/counselors";
 import { todayKST } from "@/lib/fortune";
+import { paymentMode } from "@/lib/purchase";
 import { useWallet } from "@/lib/store";
 
-/** 실제 결제(PG)가 연결되기 전까지는 테스트 충전만 동작합니다. */
-const PAYMENT_LIVE = false;
 
 function Shop() {
   const router = useRouter();
@@ -18,6 +17,7 @@ function Shop() {
   const [done, setDone] = useState("");
   if (!ready) return null;
   const pack = PACKS.find((p) => p.id === picked)!;
+  const mode = paymentMode();
 
   return (
     <div className="space-y-3">
@@ -63,20 +63,27 @@ function Shop() {
       {done && <p role="status" className="rounded-[0.875rem] bg-fill px-4 py-3.5 text-[15px] text-body">{done}</p>}
 
       <div className="pt-1">
-        <button
-          className="btn"
-          onClick={() => {
-            if (PAYMENT_LIVE) return;
-            add(pack.coins);
-            setDone(`테스트로 ${pack.coins.toLocaleString()}코인을 충전했어요. 실제 결제는 이루어지지 않았습니다.`);
-          }}
-        >
-          {PAYMENT_LIVE ? `${pack.price.toLocaleString()}원 결제하기` : `테스트 충전 (${pack.coins.toLocaleString()}코인, 결제 없음)`}
-        </button>
+        {mode === "test" ? (
+          <button
+            className="btn"
+            onClick={() => {
+              add(pack.coins);
+              setDone(`테스트로 ${pack.coins.toLocaleString()}코인을 충전했어요. 실제 결제는 이루어지지 않았습니다.`);
+            }}
+          >
+            테스트 충전 ({pack.coins.toLocaleString()}코인, 결제 없음)
+          </button>
+        ) : (
+          <button className="btn btn-ghost" disabled>
+            결제 준비 중이에요
+          </button>
+        )}
       </div>
 
       <p className="px-2 text-xs leading-relaxed text-sub">
-        지금은 결제가 연결되지 않은 시제품입니다. 위 버튼은 돈을 받지 않고 코인만 채워 주는 테스트용이며, 가격은 확정 전 제안값입니다.
+        {mode === "test"
+          ? "지금은 결제가 연결되지 않은 시제품입니다. 위 버튼은 돈을 받지 않고 코인만 채워 주는 테스트용이며, 가격은 확정 전 제안값입니다."
+          : "인앱결제를 준비하고 있어요. 곧 충전할 수 있습니다."}
       </p>
     </div>
   );

@@ -41,4 +41,16 @@ npm run dev
 
 ## 배포
 
-Vercel에서 새 프로젝트를 만들고 Root Directory를 `apps/gyeol`로 지정한 뒤 환경변수 `ANTHROPIC_API_KEY`를 등록합니다.
+**웹**: Vercel에서 새 프로젝트를 만들고 Root Directory를 `apps/gyeol`로 지정한 뒤 환경변수 `ANTHROPIC_API_KEY`를 등록합니다.
+
+**스토어 앱 (Capacitor)**: 화면은 정적 파일로 앱 안에 넣고, 상담 API만 위 웹 서버를 호출합니다.
+
+```bash
+NEXT_PUBLIC_API_BASE=https://배포한-웹-주소 ./scripts/build-app.sh   # out/ 생성 후 android/에 복사
+npx cap open android    # Android Studio에서 빌드·서명
+npx cap add ios         # iOS는 Mac + Xcode에서
+```
+
+- 앱 ID는 `capacitor.config.ts`의 `kr.kzip.gyeol` (출시 전 확정, 출시 후 변경 불가)
+- 앱 안에서는 화면 이동을 반드시 `next/link`·`router`로 합니다. 새로고침이나 `<a href>` 전체 이동은 첫 화면으로 떨어집니다
+- 스토어 앱에서는 `src/lib/purchase.ts`가 테스트 충전을 막습니다. 인앱결제(소모성 상품 ID는 같은 파일) 연결 전까지 충전 불가

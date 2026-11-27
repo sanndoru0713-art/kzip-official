@@ -96,7 +96,25 @@ function errorText(err: unknown): string {
   return "응답 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
 }
 
+/** 스토어 앱(기기 안의 화면)에서 오는 요청을 허용합니다. iOS는 capacitor://, 안드로이드는 https://localhost */
+const APP_ORIGINS = ["capacitor://localhost", "https://localhost", "http://localhost"];
+function cors(req: Request): Record<string, string> {
+  const origin = req.headers.get("origin") ?? "";
+  if (!APP_ORIGINS.includes(origin)) return {};
+  return { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS", Vary: "Origin" };
+}
+
+export function OPTIONS(req: Request) {
+  return new Response(null, { status: 204, headers: cors(req) });
+}
+
 export async function POST(req: Request) {
+  const res = await handle(req);
+  for (const [k, v] of Object.entries(cors(req))) res.headers.set(k, v);
+  return res;
+}
+
+async function handle(req: Request): Promise<Response> {
   let body: { profile?: unknown; people?: unknown; messages?: unknown; counselor?: unknown };
   try {
     body = await req.json();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Counselor, WELCOME_COINS } from "./counselors";
 import type { Profile } from "./saju";
 
@@ -12,15 +12,26 @@ export const KEYS = { me: "gyeol.me", people: "gyeol.people", chat: "gyeol.chat"
 export function useLocal<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(initial);
   const [ready, setReady] = useState(false);
+  const initialRef = useRef(initial);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(key);
-      if (raw !== null) setValue(JSON.parse(raw) as T);
-    } catch {
-      // 저장소를 읽을 수 없으면 초기값으로 동작합니다.
-    }
+    const read = () => {
+      try {
+        const raw = window.localStorage.getItem(key);
+        setValue(raw !== null ? (JSON.parse(raw) as T) : initialRef.current);
+      } catch {
+        // 저장소를 읽을 수 없으면 초기값으로 동작합니다.
+      }
+    };
+    read();
     setReady(true);
+    // 같은 값을 쓰는 다른 화면 조각과 맞춥니다.
+    const onChange = (e: Event) => {
+      const changed = (e as CustomEvent<string | null>).detail;
+      if (changed === null || changed === key) read();
+    };
+    window.addEventListener(STORE_EVENT, onChange);
+    return () => window.removeEventListener(STORE_EVENT, onChange);
   }, [key]);
 
   const save = useCallback(
@@ -31,6 +42,7 @@ export function useLocal<T>(key: string, initial: T) {
       } catch {
         // 저장 실패 시 현재 화면에서만 유지됩니다.
       }
+      window.dispatchEvent(new CustomEvent(STORE_EVENT, { detail: key }));
     },
     [key],
   );
@@ -69,6 +81,16 @@ export function useWallet(today: string) {
   };
   const add = (coins: number) => save({ ...wallet, coins: wallet.coins + coins });
   return { wallet, ready, freeLeft, canAsk, charge, add };
+}
+
+const STORE_EVENT = "gyeol-store";
+
+/** 이 기기에 저장된 앱 데이터를 모두 지웁니다. */
+export function clearAll() {
+  Object.keys(window.localStorage)
+    .filter((k) => k.startsWith("gyeol."))
+    .forEach((k) => window.localStorage.removeItem(k));
+  window.dispatchEvent(new CustomEvent(STORE_EVENT, { detail: null }));
 }
 
 export const newId = () => Math.random().toString(36).slice(2, 10);

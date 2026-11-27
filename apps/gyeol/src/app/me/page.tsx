@@ -41,7 +41,7 @@ import {
   tenGodOfBranch,
   tenGodOfStem,
 } from "@/lib/saju";
-import { useMe } from "@/lib/store";
+import { clearAll, useMe } from "@/lib/store";
 
 const TABS = ["요약", "사주표", "운의 흐름"] as const;
 type Tab = (typeof TABS)[number];
@@ -407,7 +407,7 @@ function Chart({ me, saju }: { me: Profile; saju: Saju }) {
             onCancel={() => setEditing(false)}
             onSubmit={(p) => {
               setMe(p);
-              window.location.reload();
+              setEditing(false);
             }}
           />
         </div>
@@ -447,8 +447,7 @@ function Chart({ me, saju }: { me: Profile; saju: Saju }) {
         <button
           onClick={() => {
             if (!window.confirm("이 기기에 저장된 프로필, 궁합 목록, 상담 기록, 코인을 모두 지울까요?")) return;
-            Object.keys(window.localStorage).filter((k) => k.startsWith("gyeol.")).forEach((k) => window.localStorage.removeItem(k));
-            window.location.href = "/";
+            clearAll();
           }}
           className="mt-3 underline underline-offset-4"
         >

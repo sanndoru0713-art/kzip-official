@@ -6,3 +6,9 @@
 *.tsbuildinfo
 next-env.d.ts
 .check
+/out/
+/android/app/build/
+/android/.gradle/
+/android/build/
+/android/local.properties
+/ios/App/Pods/
