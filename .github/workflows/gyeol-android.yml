@@ -1,0 +1,45 @@
+# '결' 안드로이드 설치 파일(APK)을 만들어 Actions 실행 결과에 첨부합니다.
+# 테스트용 디버그 빌드이며, 스토어 제출용 서명 빌드는 아닙니다.
+name: gyeol-android
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "apps/gyeol/**"
+      - ".github/workflows/gyeol-android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/gyeol
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/gyeol/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: 화면을 정적 파일로 내보내 앱에 복사
+        run: ./scripts/build-app.sh
+        env:
+          # 저장소 Settings → Variables 에 GYEOL_API_BASE(배포한 웹 주소)를 넣으면 AI 상담이 연결됩니다.
+          NEXT_PUBLIC_API_BASE: ${{ vars.GYEOL_API_BASE || 'https://gyeol-api.invalid' }}
+      - name: APK 빌드
+        working-directory: apps/gyeol/android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gyeol-debug-apk
+          path: apps/gyeol/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
