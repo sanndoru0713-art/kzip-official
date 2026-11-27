@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Profile, computeSaju } from "@/lib/saju";
+import { CITIES, Profile, computeSaju } from "@/lib/saju";
 import { newId } from "@/lib/store";
 
 type Props = {
@@ -53,6 +53,8 @@ export default function ProfileForm({ initial, withRelation, submitLabel, onSubm
       ? `${String(initial.hour).padStart(2, "0")}:${String(initial.minute ?? 0).padStart(2, "0")}`
       : "12:00",
   );
+  const [city, setCity] = useState(initial?.city ?? "서울");
+  const [lateZi, setLateZi] = useState(initial?.lateZi ?? false);
   const [relation, setRelation] = useState(initial?.relation ?? "");
   const [error, setError] = useState("");
 
@@ -71,6 +73,8 @@ export default function ProfileForm({ initial, withRelation, submitLabel, onSubm
       day,
       hour: unknownTime || Number.isNaN(h) ? null : h,
       minute: unknownTime || Number.isNaN(m) ? null : m,
+      city,
+      lateZi,
       relation: withRelation ? relation.trim() : undefined,
     };
     try {
@@ -131,6 +135,20 @@ export default function ProfileForm({ initial, withRelation, submitLabel, onSubm
           <input type="checkbox" className="h-4 w-4 accent-primary" checked={unknownTime} onChange={(e) => setUnknownTime(e.target.checked)} /> 태어난 시각을 몰라요
         </label>
       </div>
+
+      {!unknownTime && (
+        <div>
+          <Label>태어난 곳</Label>
+          <select aria-label="태어난 곳" className="field" value={city} onChange={(e) => setCity(e.target.value)}>
+            {Object.keys(CITIES).map((c) => <option key={c} value={c}>{c}</option>)}
+            <option value="none">보정 안 함 (시계 시각 그대로)</option>
+          </select>
+          <p className="mt-2 text-xs leading-relaxed text-sub">출생지 경도로 실제 태양 시각을 구해 시주를 정합니다. 가까운 도시를 고르세요.</p>
+          <label className={`mt-3 ${check}`}>
+            <input type="checkbox" className="h-4 w-4 accent-primary" checked={lateZi} onChange={(e) => setLateZi(e.target.checked)} /> 야자시 적용 (밤 11시~자정 출생도 당일 일주로 봄)
+          </label>
+        </div>
+      )}
 
       {error && <p role="alert" className="rounded-xl bg-warn/10 px-4 py-3 text-sm text-warn">{error}</p>}
 

@@ -22,7 +22,7 @@ export default function Home() {
       {(me, saju) => {
         const t = todayKST();
         const f = fortuneFor(saju, me.gender, t.year, t.month, t.day);
-        const luck = LUCK[saju.weakest];
+        const luck = LUCK[saju.yong.yong];
         const weekday = WEEK[new Date(Date.UTC(t.year, t.month - 1, t.day)).getUTCDay()];
         const rows = [
           { label: "커리어", score: f.career, text: f.lines.career },
@@ -89,7 +89,7 @@ export default function Home() {
               </ul>
               <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
                 {[
-                  ["보완 기운", ELEMENTS[saju.weakest]],
+                  ["용신", ELEMENTS[saju.yong.yong]],
                   ["행운의 색", luck.color],
                   ["방향", luck.direction],
                 ].map(([k, v]) => (

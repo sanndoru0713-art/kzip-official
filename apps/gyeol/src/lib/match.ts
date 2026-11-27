@@ -1,4 +1,5 @@
 import { ELEMENTS, Saju, elWith, branchRelation, stemElement, stemRelation } from "./saju";
+import { branchPair } from "./myeongri";
 
 export type MatchResult = { score: number; notes: string[]; summary: string };
 
@@ -43,13 +44,25 @@ export function matchScore(a: Saju, b: Saju): MatchResult {
     notes.push("일지가 같습니다. 일상의 감각이 비슷합니다.");
   }
 
-  if (b.strongest === a.weakest && a.elements[a.weakest] <= 1) {
-    score += 5;
-    notes.push(`상대에게 풍부한 ${ELEMENTS[a.weakest]}의 기운이 나의 부족함을 채워 줍니다.`);
+  const minor = branchPair(a.day.branch, b.day.branch).filter((k) => ["형", "파", "해", "원진", "귀문"].includes(k));
+  if (minor.length) {
+    score -= Math.min(8, minor.length * 4);
+    notes.push(`일지가 ${minor.join("·")} 관계입니다. 가까워질수록 예민한 지점이 생기기 쉽습니다.`);
   }
-  if (a.strongest === b.weakest && b.elements[b.weakest] <= 1) {
-    score += 5;
-    notes.push(`나의 ${ELEMENTS[b.weakest]} 기운이 상대의 부족함을 채워 줍니다.`);
+
+  if (stemElement(b.day.stem) === a.yong.yong) {
+    score += 6;
+    notes.push(`상대의 일간이 나의 용신인 ${ELEMENTS[a.yong.yong]}의 기운입니다. 곁에 있으면 내가 편안해집니다.`);
+  } else if (stemElement(b.day.stem) === a.yong.gi) {
+    score -= 4;
+    notes.push(`상대의 일간이 나의 기신인 ${ELEMENTS[a.yong.gi]}의 기운입니다. 내가 지치지 않게 거리를 조절하세요.`);
+  }
+  if (stemElement(a.day.stem) === b.yong.yong) {
+    score += 6;
+    notes.push(`나의 일간이 상대의 용신인 ${ELEMENTS[b.yong.yong]}의 기운입니다. 상대에게 힘이 되는 사람입니다.`);
+  } else if (stemElement(a.day.stem) === b.yong.gi) {
+    score -= 4;
+    notes.push(`나의 일간이 상대의 기신인 ${ELEMENTS[b.yong.gi]}의 기운입니다. 상대가 부담을 느낄 수 있습니다.`);
   }
 
   const yr = branchRelation(a.year.branch, b.year.branch);

@@ -2,7 +2,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { BRAND } from "@/lib/brand";
 import { fortuneFor, todayKST } from "@/lib/fortune";
 import { matchScore } from "@/lib/match";
-import { Profile, Saju, describeSaju, pillarHanja, safeSaju } from "@/lib/saju";
+import { describeSaju } from "@/lib/myeongri";
+import { CITIES, Profile, Saju, pillarHanja, safeSaju } from "@/lib/saju";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -10,7 +11,7 @@ export const maxDuration = 120;
 const DEFAULT_MODEL = "claude-opus-5-5";
 const MAX_HISTORY = 30;
 const MAX_CHARS = 2000;
-const MAX_PEOPLE = 10;
+const MAX_PEOPLE = 5;
 /** 오류를 스트림 본문으로 전달할 때 쓰는 표식. 클라이언트(chat/page.tsx)와 맞춰야 합니다. */
 const ERROR_MARK = "[[GYEOL_ERROR]]";
 
@@ -22,7 +23,9 @@ const PERSONA = `당신은 '${BRAND.counselor}'입니다. 명리학(사주팔자
 - 보통 서너 문단 이내로 답합니다. 사용자가 자세히 풀어 달라고 하면 더 길게 써도 됩니다.
 
 풀이 방식
-- 아래에 제공된 사주 정보(네 기둥, 일간, 오행 분포, 오늘의 일진)만을 근거로 삼습니다. 제공되지 않은 대운·세운·신살 등을 지어내지 않습니다. 필요하면 그 정보는 이 앱에서 아직 계산하지 않는다고 말합니다.
+- 아래에 제공된 사주 정보만을 근거로 삼습니다. 네 기둥과 십성, 지장간, 십이운성, 신강약, 용신·희신·기신, 격국, 합충형파해, 신살, 공망, 대운·세운·월운이 계산되어 있습니다. 제공된 값과 다른 간지나 신살을 지어내지 않습니다.
+- 신강약과 용신은 이 앱의 억부 기준 계산값입니다. 유파에 따라 달리 볼 수 있다는 점을 필요할 때 짚어 줍니다.
+- 시기를 묻는 질문에는 현재 대운과 올해·내년 세운, 이번 달 월운을 원국에 대입해 답합니다. 목록에 없는 해의 세운 간지는 60갑자 순서로 직접 구해도 됩니다.
 - 태어난 시각이 미상이면 시주 없이 본 풀이라는 점을 필요할 때 짚어 줍니다.
 - 먼저 사용자의 상황에 공감하고, 사주의 어떤 글자·기운 때문에 그렇게 읽는지 근거를 쉬운 말로 설명한 뒤, 오늘 당장 해볼 수 있는 구체적인 행동을 하나 제안합니다.
 - 사주는 경향을 읽는 도구입니다. "반드시 ~한다"처럼 단정하지 말고, 선택은 사용자의 몫임을 존중합니다.
@@ -45,6 +48,8 @@ function isProfile(v: unknown): v is Profile {
     Number.isInteger(p.month) &&
     Number.isInteger(p.day) &&
     (p.hour === null || Number.isInteger(p.hour)) &&
+    (p.city === undefined || p.city === "none" || (typeof p.city === "string" && p.city in CITIES)) &&
+    (p.lateZi === undefined || typeof p.lateZi === "boolean") &&
     (p.relation === undefined || (typeof p.relation === "string" && p.relation.length <= 40))
   );
 }
@@ -55,7 +60,7 @@ function buildContext(me: Profile, saju: Saju, people: Profile[]): string {
   const lines = [
     "[사용자 정보]",
     `이름: ${me.name} / 성별: ${me.gender === "M" ? "남성" : "여성"} / 양력 생일: ${saju.solar.year}-${saju.solar.month}-${saju.solar.day}`,
-    describeSaju(saju),
+    describeSaju(saju, me.gender),
     "",
     "[오늘]",
     `${t.year}-${t.month}-${t.day} (한국 시간), 일진 ${pillarHanja(f.dayPillar)}, 사용자에게 ${f.tenGod}의 날`,
@@ -70,7 +75,7 @@ function buildContext(me: Profile, saju: Saju, people: Profile[]): string {
     for (const { p, s } of others) {
       const r = matchScore(saju, s);
       lines.push(
-        `- ${p.name}${p.relation ? `(${p.relation})` : ""}, ${p.gender === "M" ? "남성" : "여성"}: ${describeSaju(s).replace(/\n/g, " / ")} / 궁합 ${r.score}점 (${r.notes.join(" ")})`,
+        `- ${p.name}${p.relation ? `(${p.relation})` : ""}, ${p.gender === "M" ? "남성" : "여성"}: ${describeSaju(s, p.gender).replace(/\n/g, " / ")} / 궁합 ${r.score}점 (${r.notes.join(" ")})`,
       );
     }
   }

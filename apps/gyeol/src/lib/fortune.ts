@@ -11,6 +11,7 @@ import {
   tenGodOfBranch,
   tenGodOfStem,
 } from "./saju";
+import { branchPair, gongmang, twelveStage } from "./myeongri";
 
 export type Fortune = {
   date: { year: number; month: number; day: number };
@@ -126,12 +127,22 @@ export function fortuneFor(saju: Saju, gender: Gender, year: number, month: numb
 
   let common = 0;
   const todayEl = stemElement(today.stem);
-  if (saju.elements[todayEl] === Math.min(...saju.elements)) {
+  if (todayEl === saju.yong.yong) {
     common += 6;
-    notes.push(`부족한 ${ELEMENTS[todayEl]}의 기운이 채워집니다.`);
-  } else if (saju.elements[todayEl] === Math.max(...saju.elements) && saju.elements[todayEl] >= 3) {
-    common -= 4;
-    notes.push(`이미 많은 ${ELEMENTS[todayEl]}의 기운이 더해져 한쪽으로 쏠리기 쉽습니다.`);
+    notes.push(`나에게 필요한 용신 ${ELEMENTS[todayEl]}의 기운이 들어옵니다.`);
+  } else if (todayEl === saju.yong.hee) {
+    common += 3;
+    notes.push(`용신을 돕는 희신 ${ELEMENTS[todayEl]}의 기운이 들어옵니다.`);
+  } else if (todayEl === saju.yong.gi) {
+    common -= 5;
+    notes.push(`용신을 누르는 기신 ${ELEMENTS[todayEl]}의 기운이 강한 날입니다.`);
+  }
+
+  const stage = twelveStage(dm, today.branch);
+  const stageDelta: Record<string, number> = { 건록: 3, 제왕: 3, 장생: 2, 관대: 2, 병: -1, 사: -2, 묘: -2, 절: -3 };
+  if (stageDelta[stage]) {
+    common += stageDelta[stage];
+    notes.push(`십이운성으로는 ${stage}의 자리입니다.`);
   }
 
   const br = branchRelation(saju.day.branch, today.branch);
@@ -147,6 +158,15 @@ export function fortuneFor(saju: Saju, gender: Gender, year: number, month: numb
     common -= 10;
     mark = "주의";
     notes.push("일지와 오늘의 지지가 충입니다. 이동·변동·말실수에 유의하세요.");
+  }
+  const minor = branchPair(saju.day.branch, today.branch).filter((k) => ["형", "자형", "파", "해", "원진"].includes(k));
+  if (minor.length) {
+    common -= Math.min(6, minor.length * 3);
+    notes.push(`일지와 오늘의 지지가 ${minor.join("·")} 관계입니다. 사소한 마찰에 유의하세요.`);
+  }
+  if (gongmang(saju.day).includes(today.branch)) {
+    common -= 2;
+    notes.push("오늘의 지지가 공망에 들어 힘이 덜 실립니다. 큰 결정은 서두르지 마세요.");
   }
 
   const sr = stemRelation(dm, today.stem);
