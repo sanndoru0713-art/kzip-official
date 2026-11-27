@@ -42,7 +42,7 @@ export default function Home() {
               </span>
             </header>
 
-            <section className="card flex items-center gap-4">
+            <section className="card flex items-center gap-4" style={{ background: "linear-gradient(140deg, var(--color-primary-soft), var(--color-card) 72%)" }}>
               <ScoreRing score={f.total} />
               <div className="min-w-0">
                 <div className="flex items-center gap-2">

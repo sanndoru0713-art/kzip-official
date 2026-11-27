@@ -62,7 +62,7 @@ function Month({ me, saju }: { me: Profile; saju: Saju }) {
               : f.mark === "길"
                 ? "bg-primary-soft text-primary"
                 : f.mark === "주의"
-                  ? "bg-warn/10 text-warn"
+                  ? "text-sub ring-1 ring-inset ring-sub/50"
                   : "text-ink";
             return (
               <button key={d} onClick={() => setSelected(d)} aria-pressed={on} aria-label={`${d}일 ${f.total}점`} className="flex flex-col items-center gap-1 py-1">
@@ -74,7 +74,7 @@ function Month({ me, saju }: { me: Profile; saju: Saju }) {
         </div>
         <p className="mt-4 flex justify-center gap-5 text-xs text-sub">
           <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-primary-soft ring-1 ring-primary/30" /> 좋은 날</span>
-          <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-warn/10 ring-1 ring-warn/30" /> 주의할 날</span>
+          <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full ring-1 ring-inset ring-sub/60" /> 주의할 날</span>
         </p>
       </section>
 
