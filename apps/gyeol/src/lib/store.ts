@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { Counselor, WELCOME_COINS } from "./counselors";
 import type { Profile } from "./saju";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
-export const KEYS = { me: "gyeol.me", people: "gyeol.people", chat: "gyeol.chat" } as const;
+export const KEYS = { me: "gyeol.me", people: "gyeol.people", chat: "gyeol.chat", wallet: "gyeol.wallet" } as const;
 
 /** localStorage에 저장되는 상태. ready가 true가 된 뒤에 값을 신뢰하세요. */
 export function useLocal<T>(key: string, initial: T) {
@@ -39,6 +40,35 @@ export function useLocal<T>(key: string, initial: T) {
 
 export const useMe = () => useLocal<Profile | null>(KEYS.me, null);
 export const usePeople = () => useLocal<Profile[]>(KEYS.people, []);
-export const useChat = () => useLocal<ChatMessage[]>(KEYS.chat, []);
+/** 상담 캐릭터별 대화 기록. 기본 상담가 "gyeol"은 예전 저장 위치를 그대로 씁니다. */
+export const useChat = (counselorId: string) =>
+  useLocal<ChatMessage[]>(counselorId === "gyeol" ? KEYS.chat : `${KEYS.chat}.${counselorId}`, []);
+
+export type Wallet = { coins: number; freeDate: string; freeUsed: Record<string, number>; welcomed: boolean };
+const EMPTY_WALLET: Wallet = { coins: 0, freeDate: "", freeUsed: {}, welcomed: false };
+
+/**
+ * 코인 지갑. 지금은 기기에만 저장하는 시제품입니다.
+ * 실제 과금을 하려면 로그인과 서버 장부로 옮겨야 합니다 (기기 저장은 사용자가 고칠 수 있음).
+ */
+export function useWallet(today: string) {
+  const [raw, save, ready] = useLocal<Wallet>(KEYS.wallet, EMPTY_WALLET);
+  const wallet: Wallet = raw.freeDate === today ? raw : { ...raw, freeDate: today, freeUsed: {} };
+
+  useEffect(() => {
+    if (ready && !raw.welcomed) save({ ...wallet, coins: wallet.coins + WELCOME_COINS, welcomed: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, raw.welcomed]);
+
+  const freeLeft = (c: Counselor) => Math.max(0, c.freeDaily - (wallet.freeUsed[c.id] ?? 0));
+  const canAsk = (c: Counselor) => freeLeft(c) > 0 || wallet.coins >= c.cost;
+  /** 답변을 받은 뒤 호출: 무료 횟수가 남았으면 그것부터 씁니다. */
+  const charge = (c: Counselor) => {
+    if (freeLeft(c) > 0) save({ ...wallet, freeUsed: { ...wallet.freeUsed, [c.id]: (wallet.freeUsed[c.id] ?? 0) + 1 } });
+    else save({ ...wallet, coins: Math.max(0, wallet.coins - c.cost) });
+  };
+  const add = (coins: number) => save({ ...wallet, coins: wallet.coins + coins });
+  return { wallet, ready, freeLeft, canAsk, charge, add };
+}
 
 export const newId = () => Math.random().toString(36).slice(2, 10);

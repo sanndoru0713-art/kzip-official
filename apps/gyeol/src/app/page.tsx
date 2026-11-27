@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Gate from "@/components/Gate";
 import { Bar, ScoreRing } from "@/components/ui";
-import { BRAND } from "@/lib/brand";
 import { fortuneFor, todayKST } from "@/lib/fortune";
 import { ELEMENTS, pillarHanja, pillarKo } from "@/lib/saju";
 
@@ -104,7 +103,7 @@ export default function Home() {
             <Link href="/chat" className="card flex items-center justify-between !bg-ink text-white active:opacity-90">
               <span>
                 <span className="block text-sm text-white/60">고민이 있다면</span>
-                <span className="mt-0.5 block text-[17px] font-semibold">{BRAND.counselor}에게 물어보기</span>
+                <span className="mt-0.5 block text-[17px] font-semibold">상담가에게 물어보기</span>
               </span>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M9 6l6 6-6 6" />

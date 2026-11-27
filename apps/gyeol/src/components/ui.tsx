@@ -70,3 +70,25 @@ export function PageTitle({ title, sub, right }: { title: string; sub?: string; 
     </header>
   );
 }
+
+/** 상담 캐릭터 아바타: 오행 색 원 안에 이름 첫 글자 */
+export function Avatar({ name, color, size = 48 }: { name: string; color: number; size?: number }) {
+  return (
+    <span
+      className="flex shrink-0 items-center justify-center rounded-full font-bold"
+      style={{ width: size, height: size, fontSize: size * 0.4, background: ELEMENT_TINTS[color], color: ELEMENT_COLORS[color] }}
+      aria-hidden
+    >
+      {name.slice(0, 1)}
+    </span>
+  );
+}
+
+export function CoinPill({ coins }: { coins: number }) {
+  return (
+    <a href="/shop" className="flex h-9 items-center gap-1.5 rounded-full bg-card px-3 text-sm font-semibold" aria-label={`보유 코인 ${coins}개, 충전하기`}>
+      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white">C</span>
+      <span className="tabular-nums">{coins}</span>
+    </a>
+  );
+}

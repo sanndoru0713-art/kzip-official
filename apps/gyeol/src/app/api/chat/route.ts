@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { BRAND } from "@/lib/brand";
+import { Counselor, counselorById } from "@/lib/counselors";
 import { fortuneFor, todayKST } from "@/lib/fortune";
 import { matchScore } from "@/lib/match";
 import { describeSaju } from "@/lib/myeongri";
@@ -15,12 +16,17 @@ const MAX_PEOPLE = 5;
 /** 오류를 스트림 본문으로 전달할 때 쓰는 표식. 클라이언트(chat/page.tsx)와 맞춰야 합니다. */
 const ERROR_MARK = "[[GYEOL_ERROR]]";
 
-const PERSONA = `당신은 '${BRAND.counselor}'입니다. 명리학(사주팔자)을 바탕으로 사용자의 고민을 함께 들여다보는 상담가입니다.
+const persona = (c: Counselor) => `당신은 사주 상담 앱 '${BRAND.name}'의 상담가 '${c.name}'입니다. 전문 분야는 ${c.field}입니다. 명리학(사주팔자)을 바탕으로 사용자의 고민을 함께 들여다봅니다.
 
 말투와 형식
-- 차분하고 단정한 존댓말을 씁니다. 과장된 감탄이나 이모지는 쓰지 않습니다.
+- ${c.tone}
 - 채팅 화면에 그대로 표시되므로 마크다운 기호(#, *, - 목록 등) 없이 평문으로 씁니다. 문단은 빈 줄로 나눕니다.
 - 보통 서너 문단 이내로 답합니다. 사용자가 자세히 풀어 달라고 하면 더 길게 써도 됩니다.
+- 전문용어를 쓸 때는 바로 뒤에 쉬운 말로 풀어 줍니다.
+
+전문 분야
+- ${c.focus}
+- 분야를 벗어난 질문에도 성의껏 답하되, 더 맞는 상담가가 있으면 한 문장으로 알려 줍니다. (종합 결, 연애 다온, 커리어 이든, 재물 모아, 관계 서림)
 
 풀이 방식
 - 아래에 제공된 사주 정보만을 근거로 삼습니다. 네 기둥과 십성, 지장간, 십이운성, 신강약, 용신·희신·기신, 격국, 합충형파해, 신살, 공망, 대운·세운·월운이 계산되어 있습니다. 제공된 값과 다른 간지나 신살을 지어내지 않습니다.
@@ -91,7 +97,7 @@ function errorText(err: unknown): string {
 }
 
 export async function POST(req: Request) {
-  let body: { profile?: unknown; people?: unknown; messages?: unknown };
+  let body: { profile?: unknown; people?: unknown; messages?: unknown; counselor?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -102,6 +108,9 @@ export async function POST(req: Request) {
   const me = body.profile;
   const saju = safeSaju(me);
   if (!saju) return Response.json({ error: "생년월일을 확인해 주세요." }, { status: 400 });
+
+  const counselor = counselorById(typeof body.counselor === "string" ? body.counselor : "gyeol");
+  if (!counselor) return Response.json({ error: "상담가를 찾을 수 없습니다." }, { status: 400 });
 
   const people = Array.isArray(body.people) ? body.people.filter(isProfile).slice(0, MAX_PEOPLE) : [];
 
@@ -136,7 +145,7 @@ export async function POST(req: Request) {
     max_tokens: 16000,
     output_config: { effort: "low" },
     system: [
-      { type: "text", text: PERSONA },
+      { type: "text", text: persona(counselor) },
       { type: "text", text: buildContext(me, saju, people) },
     ],
     messages,
