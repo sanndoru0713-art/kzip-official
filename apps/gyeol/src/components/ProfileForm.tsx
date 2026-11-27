@@ -15,6 +15,30 @@ type Props = {
 const THIS_YEAR = new Date().getFullYear();
 const YEARS = Array.from({ length: THIS_YEAR - 1929 }, (_, i) => THIS_YEAR - i);
 
+function Segment<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {
+  return (
+    <div className="flex rounded-[0.875rem] bg-fill p-1">
+      {options.map(([v, label]) => (
+        <button
+          key={v}
+          type="button"
+          aria-pressed={value === v}
+          onClick={() => onChange(v)}
+          className={`h-11 flex-1 rounded-[0.625rem] text-[15px] font-medium transition ${
+            value === v ? "bg-card text-ink shadow-sm" : "text-sub"
+          }`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const Label = ({ children }: { children: React.ReactNode }) => (
+  <span className="mb-2 block text-[13px] font-medium text-body">{children}</span>
+);
+
 export default function ProfileForm({ initial, withRelation, submitLabel, onSubmit, onCancel }: Props) {
   const [name, setName] = useState(initial?.name ?? "");
   const [gender, setGender] = useState<Profile["gender"]>(initial?.gender ?? "F");
@@ -58,38 +82,31 @@ export default function ProfileForm({ initial, withRelation, submitLabel, onSubm
     onSubmit(profile);
   }
 
-  const seg = (on: boolean) =>
-    `flex-1 border py-2.5 text-sm ${on ? "border-ink bg-ink text-paper" : "border-line text-sub"}`;
+  const check = "flex items-center gap-2 text-sm text-body";
 
   return (
     <form onSubmit={submit} className="space-y-6">
       <label className="block">
-        <span className="text-xs text-sub">이름</span>
+        <Label>이름</Label>
         <input className="field" value={name} onChange={(e) => setName(e.target.value)} maxLength={20} placeholder="홍길동" />
       </label>
 
       {withRelation && (
         <label className="block">
-          <span className="text-xs text-sub">관계 (선택)</span>
-          <input className="field" value={relation} onChange={(e) => setRelation(e.target.value)} maxLength={20} placeholder="친구, 연인, 동료…" />
+          <Label>관계 (선택)</Label>
+          <input className="field" value={relation} onChange={(e) => setRelation(e.target.value)} maxLength={20} placeholder="친구, 연인, 동료" />
         </label>
       )}
 
       <div>
-        <span className="text-xs text-sub">성별</span>
-        <div className="mt-2 flex gap-2">
-          <button type="button" className={seg(gender === "F")} onClick={() => setGender("F")}>여성</button>
-          <button type="button" className={seg(gender === "M")} onClick={() => setGender("M")}>남성</button>
-        </div>
+        <Label>성별</Label>
+        <Segment value={gender} onChange={setGender} options={[["F", "여성"], ["M", "남성"]]} />
       </div>
 
       <div>
-        <span className="text-xs text-sub">생년월일</span>
-        <div className="mt-2 flex gap-2">
-          <button type="button" className={seg(calendar === "solar")} onClick={() => setCalendar("solar")}>양력</button>
-          <button type="button" className={seg(calendar === "lunar")} onClick={() => setCalendar("lunar")}>음력</button>
-        </div>
-        <div className="mt-2 flex gap-3">
+        <Label>생년월일</Label>
+        <Segment value={calendar} onChange={setCalendar} options={[["solar", "양력"], ["lunar", "음력"]]} />
+        <div className="mt-2 grid grid-cols-[1.3fr_1fr_1fr] gap-2">
           <select aria-label="년" className="field" value={year} onChange={(e) => setYear(Number(e.target.value))}>
             {YEARS.map((y) => <option key={y} value={y}>{y}년</option>)}
           </select>
@@ -101,27 +118,25 @@ export default function ProfileForm({ initial, withRelation, submitLabel, onSubm
           </select>
         </div>
         {calendar === "lunar" && (
-          <label className="mt-3 flex items-center gap-2 text-sm text-sub">
-            <input type="checkbox" checked={leap} onChange={(e) => setLeap(e.target.checked)} /> 윤달
+          <label className={`mt-3 ${check}`}>
+            <input type="checkbox" className="h-4 w-4 accent-primary" checked={leap} onChange={(e) => setLeap(e.target.checked)} /> 윤달
           </label>
         )}
       </div>
 
       <div>
-        <span className="text-xs text-sub">태어난 시각</span>
-        <input type="time" aria-label="태어난 시각" className="field disabled:text-line" value={time} disabled={unknownTime} onChange={(e) => setTime(e.target.value)} />
-        <label className="mt-3 flex items-center gap-2 text-sm text-sub">
-          <input type="checkbox" checked={unknownTime} onChange={(e) => setUnknownTime(e.target.checked)} /> 태어난 시각을 몰라요
+        <Label>태어난 시각</Label>
+        <input type="time" aria-label="태어난 시각" className="field" value={time} disabled={unknownTime} onChange={(e) => setTime(e.target.value)} />
+        <label className={`mt-3 ${check}`}>
+          <input type="checkbox" className="h-4 w-4 accent-primary" checked={unknownTime} onChange={(e) => setUnknownTime(e.target.checked)} /> 태어난 시각을 몰라요
         </label>
       </div>
 
-      {error && <p role="alert" className="text-sm text-accent">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-warn/10 px-4 py-3 text-sm text-warn">{error}</p>}
 
-      <div className="flex gap-2">
-        {onCancel && (
-          <button type="button" onClick={onCancel} className="flex-1 border border-line py-3.5 text-sm text-sub">취소</button>
-        )}
-        <button type="submit" className="flex-1 bg-ink py-3.5 text-sm font-bold text-paper">{submitLabel}</button>
+      <div className="flex gap-2 pt-2">
+        {onCancel && <button type="button" onClick={onCancel} className="btn btn-ghost !w-28 shrink-0">취소</button>}
+        <button type="submit" className="btn">{submitLabel}</button>
       </div>
     </form>
   );

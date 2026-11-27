@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Gate from "@/components/Gate";
+import { PageTitle } from "@/components/ui";
 import { BRAND } from "@/lib/brand";
 import { Profile } from "@/lib/saju";
 import { ChatMessage, useChat, usePeople } from "@/lib/store";
@@ -69,86 +70,95 @@ function Chat({ me }: { me: Profile }) {
 
   return (
     <div className="pb-20">
-      <header className="flex items-baseline justify-between">
-        <div>
-          <p className="text-xs tracking-[0.3em] text-sub">COUNSEL</p>
-          <h1 className="mt-2 font-serif text-3xl font-bold">{BRAND.counselor}에게 묻다</h1>
-        </div>
-        {history.length > 0 && !busy && (
-          <button
-            className="text-xs text-sub underline underline-offset-4"
-            onClick={() => {
-              if (window.confirm("상담 기록을 모두 지울까요?")) setHistory([]);
-            }}
-          >
-            기록 지우기
-          </button>
-        )}
-      </header>
+      <PageTitle
+        title={`${BRAND.counselor}에게 묻다`}
+        sub={`${me.name}님의 사주와 오늘의 흐름을 알고 있어요`}
+        right={
+          history.length > 0 && !busy ? (
+            <button
+              className="rounded-full bg-card px-3.5 py-2 text-[13px] font-medium text-body"
+              onClick={() => {
+                if (window.confirm("상담 기록을 모두 지울까요?")) setHistory([]);
+              }}
+            >
+              새 대화
+            </button>
+          ) : undefined
+        }
+      />
 
       {shown.length === 0 && !busy ? (
-        <div className="mt-6">
-          <p className="text-sm leading-relaxed text-sub">
-            {me.name} 님의 사주와 오늘의 흐름을 알고 있습니다. 고민을 편하게 적어 주세요. 대화는 이 기기에 저장되어 다음에도 이어집니다.
-          </p>
-          <ul className="mt-6 border-t border-ink">
-            {SUGGESTIONS.map((s) => (
-              <li key={s} className="border-b border-line">
-                <button className="flex w-full items-center justify-between py-3.5 text-left text-sm" onClick={() => send(s)}>
-                  {s} <span aria-hidden className="text-sub">→</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+        <div className="space-y-2">
+          <p className="px-1 pb-1 text-[13px] font-medium text-sub">이런 걸 물어보세요</p>
+          {SUGGESTIONS.map((s) => (
+            <button key={s} className="card flex w-full items-center justify-between !rounded-2xl !px-5 !py-4 text-left text-[15px] active:bg-fill" onClick={() => send(s)}>
+              {s}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-sub" aria-hidden>
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+          ))}
+          <p className="px-1 pt-3 text-xs leading-relaxed text-sub">대화는 이 기기에 저장되어 다음에도 이어집니다.</p>
         </div>
       ) : (
-        <ol className="mt-8 space-y-6" aria-live="polite">
+        <ol className="space-y-3" aria-live="polite">
           {shown.map((m, i) =>
             m.role === "user" ? (
-              <li key={i} className="ml-10 bg-ink px-4 py-3 text-sm leading-relaxed text-paper">
-                {m.content}
+              <li key={i} className="flex justify-end">
+                <p className="max-w-[82%] whitespace-pre-wrap rounded-[1.25rem] rounded-br-md bg-primary px-4 py-3 text-[15px] leading-relaxed text-white">{m.content}</p>
               </li>
             ) : (
-              <li key={i} className="mr-4 border-l-2 border-accent pl-4">
-                <p className="text-xs text-sub">{BRAND.counselor}</p>
-                <p className="mt-1 whitespace-pre-wrap text-[15px] leading-7">{m.content}</p>
+              <li key={i} className="flex">
+                <p className="max-w-[88%] whitespace-pre-wrap rounded-[1.25rem] rounded-bl-md bg-card px-4 py-3 text-[15px] leading-7 text-body">{m.content}</p>
               </li>
             ),
           )}
-          {streaming === "" && <li className="border-l-2 border-accent pl-4 text-sm text-sub">결을 읽는 중…</li>}
+          {streaming === "" && (
+            <li className="flex">
+              <p className="flex gap-1 rounded-[1.25rem] rounded-bl-md bg-card px-4 py-4" aria-label="답변을 쓰는 중">
+                {[0, 1, 2].map((d) => (
+                  <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-sub" style={{ animationDelay: `${d * 0.15}s` }} />
+                ))}
+              </p>
+            </li>
+          )}
         </ol>
       )}
 
-      {error && <p role="alert" className="mt-6 border border-accent px-4 py-3 text-sm text-accent">{error}</p>}
+      {error && <p role="alert" className="mt-4 rounded-2xl bg-warn/10 px-4 py-3.5 text-sm leading-relaxed text-warn">{error}</p>}
       <div ref={endRef} />
 
       <form
-        className="fixed inset-x-0 z-10 border-t border-line bg-paper"
-        style={{ bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
+        className="fixed inset-x-0 z-10 bg-bg"
+        style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
         onSubmit={(e) => {
           e.preventDefault();
           send(draft);
         }}
       >
-        <div className="mx-auto flex max-w-md items-end gap-2 px-5 py-2.5">
-          <textarea
-            aria-label="질문 입력"
-            rows={1}
-            value={draft}
-            maxLength={2000}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-                e.preventDefault();
-                send(draft);
-              }
-            }}
-            placeholder="고민을 적어 주세요"
-            className="max-h-28 min-h-10 flex-1 resize-none bg-transparent py-2 text-[15px] outline-none"
-          />
-          <button type="submit" disabled={busy || !draft.trim()} className="h-10 shrink-0 bg-ink px-4 text-sm font-bold text-paper disabled:bg-line">
-            보내기
-          </button>
+        <div className="mx-auto max-w-md px-5 pb-3 pt-2">
+          <div className="flex items-end gap-2 rounded-[1.5rem] bg-card py-1.5 pl-5 pr-1.5">
+            <textarea
+              aria-label="질문 입력"
+              rows={1}
+              value={draft}
+              maxLength={2000}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  send(draft);
+                }
+              }}
+              placeholder="고민을 적어 주세요"
+              className="max-h-28 min-h-10 flex-1 resize-none bg-transparent py-2 text-[15px] outline-none placeholder:text-sub"
+            />
+            <button type="submit" aria-label="보내기" disabled={busy || !draft.trim()} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white disabled:bg-line">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 19V5M6 11l6-6 6 6" />
+              </svg>
+            </button>
+          </div>
         </div>
       </form>
     </div>

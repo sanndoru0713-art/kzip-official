@@ -12,17 +12,15 @@ export default function Gate({ children }: { children: (me: Profile, saju: Saju)
   const saju = me ? safeSaju(me) : null;
   if (!me || !saju) {
     return (
-      <div>
-        <p className="text-xs tracking-[0.3em] text-sub">{BRAND.nameEn}</p>
-        <h1 className="mt-3 font-serif text-4xl font-bold leading-tight">
-          {BRAND.tagline.replace("읽다", "")}
+      <div className="pt-6">
+        <p className="px-1 text-sm font-semibold text-primary">{BRAND.name}</p>
+        <h1 className="mt-2 px-1 text-[28px] font-bold leading-snug tracking-tight">
+          생년월일을 알려주시면
           <br />
-          읽다<span className="text-accent">.</span>
+          오늘의 흐름을 읽어 드려요
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-sub">
-          생년월일시를 알려 주시면 사주를 계산해 오늘의 흐름을 읽어 드립니다. 입력한 정보는 이 기기에만 저장됩니다.
-        </p>
-        <div className="mt-10">
+        <p className="mt-3 px-1 text-[15px] text-sub">입력한 정보는 이 기기에만 저장됩니다.</p>
+        <div className="card mt-7">
           <ProfileForm submitLabel="시작하기" onSubmit={setMe} />
         </div>
       </div>

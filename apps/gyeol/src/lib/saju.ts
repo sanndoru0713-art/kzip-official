@@ -13,7 +13,8 @@ const hasBatchim = (el: number) => el === 0 || el === 3;
 export const elWith = (el: number) => ELEMENTS[el] + (hasBatchim(el) ? "과" : "와");
 export const elSubj = (el: number) => ELEMENTS[el] + (hasBatchim(el) ? "이" : "가");
 export const ELEMENTS_HANJA = ["木", "火", "土", "金", "水"];
-export const ELEMENT_COLORS = ["#4E7A5B", "#C9482F", "#B08D3F", "#8C8C88", "#2F4A6B"];
+export const ELEMENT_COLORS = ["#1F9D57", "#F04452", "#D99A1C", "#6B7684", "#3B74E6"];
+export const ELEMENT_TINTS = ["#E6F6EC", "#FEECEE", "#FCF3DD", "#EEF0F3", "#E7EFFD"];
 const BRANCH_ELEMENT = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
 /** 지지의 본기(정기) 천간 — 십성 계산에 사용 */
 const BRANCH_MAIN_STEM = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
