@@ -80,9 +80,9 @@ function Match({ saju }: { me: Profile; saju: Saju }) {
                 {p.name.slice(0, 1)}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-1.5">
-                  <span className="truncate text-[17px] font-semibold">{p.name}</span>
-                  {p.relation && <span className="shrink-0 rounded-full bg-fill px-2 py-0.5 text-xs text-body">{p.relation}</span>}
+                <span className="flex min-w-0 items-center gap-1.5">
+                  <span className="max-w-[60%] shrink-0 truncate text-[17px] font-semibold">{p.name}</span>
+                  {p.relation && <span className="min-w-0 truncate rounded-full bg-fill px-2 py-0.5 text-xs text-body">{p.relation}</span>}
                   {i === 0 && ranked.length > 1 && (
                     <span className="shrink-0 rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">1위</span>
                   )}
