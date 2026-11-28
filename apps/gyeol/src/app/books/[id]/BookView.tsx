@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Gate from "@/components/Gate";
 import Character from "@/components/Character";
-import { BookCover } from "@/components/ui";
+import { BookCover, TeaserValue } from "@/components/ui";
 import { Book, bookById, bookTitle, bookYear } from "@/lib/books";
 import { currentDaeun, daeun, gyeokguk } from "@/lib/myeongri";
 import { paymentMode } from "@/lib/purchase";
 import { ELEMENT_TINTS, Profile, Saju, pillarKo } from "@/lib/saju";
 import { OwnedBook, useBooks } from "@/lib/store";
 import { streamText } from "@/lib/stream";
+import { teasersFor } from "@/lib/teasers";
 
 const Back = () => (
   <Link href="/books" aria-label="풀이집 목록으로" className="-ml-1 flex h-11 w-9 items-center justify-center text-body">
@@ -68,6 +69,19 @@ function Sales({ me, saju, book, year, onBuy }: { me: Profile; saju: Saju; book:
       </section>
 
       <section className="card">
+        <h2 className="text-sm font-medium text-sub">{book.author.name}가 미리 본 {me.name}님</h2>
+        <ul className="mt-3 divide-y divide-line">
+          {teasersFor(book, saju, me.gender, year).map((t) => (
+            <li key={t.label} className="flex items-center justify-between gap-3 py-3 text-[15px]">
+              <span className="text-body">{t.label}</span>
+              <TeaserValue t={t} />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-sm text-sub">가려진 내용은 실제로 계산된 값이며, 풀이집 본문에서 이유와 함께 밝혀져요.</p>
+      </section>
+
+      <section className="card">
         <h2 className="text-sm font-medium text-sub">{me.name}님만을 위해 {book.author.name}가 씁니다</h2>
         <p className="mt-2 text-[15px] leading-relaxed text-body">
           {pillarKo(saju.day)}일주, {gyeokguk(saju).name}
@@ -90,21 +104,29 @@ function Sales({ me, saju, book, year, onBuy }: { me: Profile; saju: Saju; book:
         </ol>
       </section>
 
-      <div className="pt-1">
-        {mode === "test" ? (
-          <button className="btn" onClick={onBuy}>
-            테스트 구매 ({book.price.toLocaleString()}원 상품, 결제 없음)
-          </button>
-        ) : (
-          <button className="btn btn-ghost" disabled>
-            {book.price.toLocaleString()}원 · 결제 준비 중이에요
-          </button>
-        )}
-      </div>
       <p className="px-2 text-xs leading-relaxed text-sub">
         {mode === "test" ? "지금은 결제가 연결되지 않은 시제품이라 돈을 받지 않고 열어 드립니다. 가격은 확정 전 제안값입니다. " : ""}
         풀이집은 명리학 이론에 기반한 참고용 콘텐츠이며, 의료·법률·투자 판단을 대신하지 않습니다.
       </p>
+      <div className="h-20" />
+
+      <div className="fixed inset-x-0 z-10 border-t border-line bg-card" style={{ bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}>
+        <div className="mx-auto flex max-w-md items-center gap-3 px-4 py-2.5">
+          <div className="shrink-0">
+            <p className="text-xs text-sub">{book.chapters.length}개 장</p>
+            <p className="text-[17px] font-bold tabular-nums">{book.price.toLocaleString()}원</p>
+          </div>
+          {mode === "test" ? (
+            <button className="btn" onClick={onBuy}>
+              테스트 구매 (결제 없음)
+            </button>
+          ) : (
+            <button className="btn btn-ghost" disabled>
+              결제 준비 중이에요
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

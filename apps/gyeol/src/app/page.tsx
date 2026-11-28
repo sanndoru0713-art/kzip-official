@@ -1,8 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Character from "@/components/Character";
 import Gate from "@/components/Gate";
-import { Bar, ScoreRing } from "@/components/ui";
+import { Bar, ScoreRing, TeaserValue } from "@/components/ui";
+import { BOOKS, bookYear } from "@/lib/books";
+import { GRANNY_CAUTION, GRANNY_GOOD, GRANNY_TODAY } from "@/lib/copy";
+import { teasersFor } from "@/lib/teasers";
 import { fortuneFor, todayKST } from "@/lib/fortune";
 import { ELEMENTS, pillarHanja, pillarKo } from "@/lib/saju";
 
@@ -23,6 +27,9 @@ export default function Home() {
         const f = fortuneFor(saju, me.gender, t.year, t.month, t.day);
         const luck = LUCK[saju.yong.yong];
         const weekday = WEEK[new Date(Date.UTC(t.year, t.month - 1, t.day)).getUTCDay()];
+        const year = bookYear();
+        // 날마다 다른 풀이집을 미리 보여 줍니다.
+        const pick = BOOKS[(t.year * 372 + t.month * 31 + t.day) % BOOKS.length];
         const rows = [
           { label: "커리어", score: f.career, text: f.lines.career },
           { label: "금전", score: f.money, text: f.lines.money },
@@ -60,6 +67,37 @@ export default function Home() {
                 <p className="mt-2 text-[17px] font-semibold leading-snug">{f.headline}</p>
               </div>
             </section>
+
+            <section className="flex items-end gap-3">
+              <Character name="꽃분 할매" size={64} />
+              <div className="flex-1 rounded-[1.25rem] rounded-bl-md bg-card px-4 py-3.5">
+                <p className="text-xs font-semibold text-primary">꽃분 할매의 한마디</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-body">
+                  {f.mark === "주의" ? GRANNY_CAUTION : f.mark === "길" ? GRANNY_GOOD : GRANNY_TODAY[Math.floor(f.god / 2)]}
+                </p>
+              </div>
+            </section>
+
+            <Link href={`/books/${pick.id}`} className="card block active:bg-fill">
+              <div className="flex items-center gap-2">
+                <Character name={pick.author.name} size={28} />
+                <p className="text-sm font-semibold text-primary">{pick.author.name}가 미리 본 {me.name}님</p>
+              </div>
+              <ul className="mt-3 space-y-2.5">
+                {teasersFor(pick, saju, me.gender, year).map((t) => (
+                  <li key={t.label} className="flex items-center justify-between gap-3 text-[15px]">
+                    <span className="text-body">{t.label}</span>
+                    <TeaserValue t={t} />
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 flex items-center justify-between border-t border-line pt-3 text-sm font-semibold">
+                가려진 내용은 풀이집에서 밝혀져요
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </p>
+            </Link>
 
             <section className="card space-y-5">
               {rows.map((r) => (

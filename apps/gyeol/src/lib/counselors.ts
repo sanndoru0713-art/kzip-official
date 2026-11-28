@@ -36,7 +36,7 @@ export const COUNSELORS: Counselor[] = [
   },
   {
     id: "daon",
-    name: "다온",
+    name: "다온 아씨",
     field: "연애",
     tagline: "썸, 재회, 결혼까지 마음의 일",
     intro: "누군가를 좋아하는 마음이 왜 이렇게 흘러가는지, 사주로 같이 들여다봐요.",
@@ -50,7 +50,7 @@ export const COUNSELORS: Counselor[] = [
   },
   {
     id: "iden",
-    name: "이든",
+    name: "이든 선비",
     field: "커리어",
     tagline: "취업, 이직, 진로의 갈림길",
     intro: "지금 자리가 맞는지, 언제 움직이면 좋을지 사주의 흐름으로 정리해 드려요.",
@@ -64,7 +64,7 @@ export const COUNSELORS: Counselor[] = [
   },
   {
     id: "moa",
-    name: "모아",
+    name: "모아 객주",
     field: "재물",
     tagline: "돈이 모이고 새는 길",
     intro: "돈을 버는 방식과 지키는 방식, 내 사주에 맞는 쪽을 찾아 드려요.",
@@ -78,7 +78,7 @@ export const COUNSELORS: Counselor[] = [
   },
   {
     id: "seorim",
-    name: "서림",
+    name: "서림 마님",
     field: "관계",
     tagline: "가족, 친구, 직장 사람과의 거리",
     intro: "자꾸 부딪히는 사람, 멀어진 사람과의 관계를 차분히 풀어 봐요.",

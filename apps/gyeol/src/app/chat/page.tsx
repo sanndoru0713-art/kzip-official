@@ -19,7 +19,7 @@ function List() {
         return (
           <Link key={c.id} href={`/chat/${c.id}`} className="card block active:bg-fill">
             <div className="flex items-center gap-3">
-              <Avatar name={c.name} color={c.color} />
+              <Avatar name={c.name} color={c.color} size={60} />
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-2">
                   <span className="text-[17px] font-bold">{c.name}</span>

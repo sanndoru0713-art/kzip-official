@@ -17,6 +17,8 @@ export type Fortune = {
   date: { year: number; month: number; day: number };
   dayPillar: Pillar;
   tenGod: string;
+  /** 오늘 천간의 십성 인덱스 (0~9) */
+  god: number;
   total: number;
   career: number;
   money: number;
@@ -189,6 +191,7 @@ export function fortuneFor(saju: Saju, gender: Gender, year: number, month: numb
     date: { year, month, day },
     dayPillar: today,
     tenGod: TEN_GODS[god],
+    god,
     total,
     career,
     money,

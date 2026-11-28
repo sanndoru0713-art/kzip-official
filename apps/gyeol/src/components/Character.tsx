@@ -26,6 +26,7 @@ export const LOOKS: Record<string, Look> = {
   "다온 아씨": { bg: "#F6E6E1", robe: "#D98B86", hair: "#2B211B", style: "braid", eyes: "smile", accent: "#B8503F", blush: true },
   "이든 선비": { bg: "#E6EFE8", robe: "#3E5C7E", hair: "#2B211B", style: "topknot", hat: "gat", eyes: "dot" },
   "모아 객주": { bg: "#F3EBD8", robe: "#A8823A", hair: "#3A2E26", style: "topknot", hat: "tanggeon", eyes: "dot", glasses: true, beard: "short" },
+  결: { bg: "#EFE3D0", robe: "#8F6B43", hair: "#2B211B", style: "braid", eyes: "smile", accent: "#C8A45A", blush: true },
   "서림 마님": { bg: "#E4EAF3", robe: "#3F6198", hair: "#2B211B", style: "matron", eyes: "calm", accent: "#C8A45A" },
 };
 
@@ -38,7 +39,7 @@ export default function Character({ name, size = 48 }: { name: string; size?: nu
   if (!k) return null;
   const brow = k.brows ?? k.hair;
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" className="shrink-0 rounded-full" role="img" aria-label={name}>
+    <svg width={size} height={size} viewBox="0 0 100 100" className="block shrink-0 rounded-full" role="img" aria-label={name}>
       <rect width="100" height="100" fill={k.bg} />
 
       {/* 뒷머리 */}
@@ -51,6 +52,10 @@ export default function Character({ name, size = 48 }: { name: string; size?: nu
       {/* 옷: 저고리와 흰 동정 */}
       <path d="M12 100c2-17 15-26 38-26s36 9 38 26z" fill={k.robe} />
       <path d="M38 76l12 15 12-15-4-3-8 9-8-9z" fill="#FFFDF9" />
+      {/* 옷깃 선과 고름 */}
+      <path d="M22 84c7-6 15-9 24-9M78 84c-7-6-15-9-24-9" fill="none" stroke="#231B15" strokeOpacity="0.14" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M52 90c5 0 9 2 11 6M52 90c2 3 2 7 1 10" fill="none" stroke="#FFFDF9" strokeOpacity="0.85" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="51.5" cy="90" r="2.2" fill="#FFFDF9" />
       <rect x="44" y="64" width="12" height="13" fill={SKIN_SHADE} />
 
       {/* 얼굴 */}
@@ -74,6 +79,9 @@ export default function Character({ name, size = 48 }: { name: string; size?: nu
       )}
       {k.hat === "yugeon" && <path d="M30 33l5-22h30l5 22c-6-3-13-4-20-4s-14 1-20 4z" fill="#231B15" />}
       {k.hat === "tanggeon" && <path d="M31 34c0-12 4-22 12-23h14c8 1 12 11 12 23-6-3-12-4-19-4s-13 1-19 4z" fill="#231B15" opacity="0.92" />}
+
+      {/* 머리 윤기 */}
+      {!k.hat && <path d="M38 29c4-3 9-4 14-4" fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="2" strokeLinecap="round" />}
 
       {/* 눈썹 */}
       <path d="M36 41c3-2 6-2 9-1M55 40c3-1 6-1 9 1" fill="none" stroke={brow} strokeWidth="2" strokeLinecap="round" />

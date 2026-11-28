@@ -1,6 +1,6 @@
 /** 여러 화면에서 함께 쓰는 작은 UI 조각 */
 import Link from "next/link";
-import Character from "@/components/Character";
+import Character, { LOOKS } from "@/components/Character";
 import { ELEMENT_COLORS, ELEMENT_TINTS } from "@/lib/saju";
 
 /** 오행 색 타일에 담은 간지 한 글자 */
@@ -75,6 +75,7 @@ export function PageTitle({ title, sub, right }: { title: string; sub?: string; 
 
 /** 상담 캐릭터 아바타: 오행 색 원 안에 이름 첫 글자 */
 export function Avatar({ name, color, size = 48 }: { name: string; color: number; size?: number }) {
+  if (LOOKS[name]) return <Character name={name} size={size} />;
   return (
     <span
       className="flex shrink-0 items-center justify-center rounded-full font-bold"
@@ -168,5 +169,19 @@ export function BookCover({ title, year, author, color, large }: { title: string
         {author}
       </p>
     </div>
+  );
+}
+
+/** 미리보기 값: 가려진 값은 자물쇠와 함께 보여 줍니다. */
+export function TeaserValue({ t }: { t: { mask: string; hidden: boolean } }) {
+  if (!t.hidden) return <span className="shrink-0 font-bold">{t.mask}</span>;
+  return (
+    <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-sm font-bold text-white">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <rect x="5" y="11" width="14" height="9" rx="2" />
+        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+      </svg>
+      <span aria-label="풀이집에서 공개">{t.mask}</span>
+    </span>
   );
 }

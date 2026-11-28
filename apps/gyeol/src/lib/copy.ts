@@ -72,3 +72,14 @@ export function relationText(kind: string): { good: boolean; text: string } {
   if (kind === "해") return { good: false, text: "은근히 서로를 방해해요" };
   return { good: false, text: "이유 없이 예민해지기 쉬워요" };
 }
+
+/** 홈 화면 '오늘의 한마디' (꽃분 할매). 십성 묶음(비겁·식상·재성·관성·인성) 순서 */
+export const GRANNY_TODAY = [
+  "오늘은 남 눈치 보지 말고 니 뜻대로 밀고 나가거라. 대신 고집은 한 숟갈만 덜고.",
+  "오늘은 입이 풀리는 날이구먼. 하고 싶은 말, 만들고 싶은 거 아끼지 말거라.",
+  "오늘은 손에 쥐는 게 있는 날이란다. 움직인 만큼 들어오니 엉덩이 붙이고 있지 말고.",
+  "오늘은 어깨가 좀 무겁겠구먼. 할 일부터 하나씩, 급할수록 천천히 하거라.",
+  "오늘은 배우고 챙김 받는 날이여. 도와준다는 사람 있으면 사양 말고 받거라.",
+];
+export const GRANNY_CAUTION = "아이고, 오늘은 일진이 사납구먼. 큰 결정은 내일로 미루고 말조심만 하거라.";
+export const GRANNY_GOOD = "오늘은 일진이 참 곱구먼. 미뤄 둔 일 있으면 오늘 꺼내 보거라.";

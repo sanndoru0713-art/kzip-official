@@ -3,6 +3,7 @@ import { BRAND } from "@/lib/brand";
 import { bookById, bookTitle, bookYear } from "@/lib/books";
 import { luckText, monthsOfYear, readLuck, yearPillar } from "@/lib/myeongri";
 import { safeSaju } from "@/lib/saju";
+import { teasersFor } from "@/lib/teasers";
 
 export const runtime = "nodejs";
 export const maxDuration = 180;
@@ -65,6 +66,11 @@ async function handle(req: Request): Promise<Response> {
       `[${year}년 세운] ${luckText(readLuck(saju, yearPillar(year)))}`,
       `[${year}년 열두 달의 월운]\n${monthsOfYear(saju, year).map((m) => `${m.label}: ${luckText(m.reading)}`).join("\n")}`,
     );
+  }
+
+  const promised = teasersFor(book, saju, me.gender, year).filter((t) => t.hidden);
+  if (promised.length) {
+    context.push(`[판매 화면에서 예고한 내용 — 해당하는 장에서 반드시 밝히고 근거를 설명할 것]\n${promised.map((t) => `${t.label}: ${t.value}`).join("\n")}`);
   }
 
   return streamReply({
