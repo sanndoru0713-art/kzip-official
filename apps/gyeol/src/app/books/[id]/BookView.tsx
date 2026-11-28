@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Gate from "@/components/Gate";
-import { Avatar, BookCover } from "@/components/ui";
+import Character from "@/components/Character";
+import { BookCover } from "@/components/ui";
 import { Book, bookById, bookTitle, bookYear } from "@/lib/books";
 import { currentDaeun, daeun, gyeokguk } from "@/lib/myeongri";
 import { paymentMode } from "@/lib/purchase";
-import { Profile, Saju, pillarKo } from "@/lib/saju";
+import { ELEMENT_TINTS, Profile, Saju, pillarKo } from "@/lib/saju";
 import { OwnedBook, useBooks } from "@/lib/store";
 import { streamText } from "@/lib/stream";
 
@@ -47,22 +48,23 @@ function Sales({ me, saju, book, year, onBuy }: { me: Profile; saju: Saju; book:
   return (
     <div className="space-y-3">
       <header className="flex min-h-14 items-center"><Back /></header>
-      <section className="card flex flex-col items-center text-center">
-        <BookCover title={bookTitle(book, year)} author={book.author.name} color={book.color} large />
+      <section className="card flex flex-col items-center !pt-8 text-center" style={{ background: `linear-gradient(180deg, ${ELEMENT_TINTS[book.color]} 0%, var(--color-card) 62%)` }}>
+        <BookCover title={book.title} year={book.id === "year" ? year : undefined} author={book.author.name} color={book.color} large />
         <h1 className="mt-5 text-2xl font-bold tracking-tight">{bookTitle(book, year)}</h1>
         <p className="mt-1 text-sm text-sub">{book.subtitle}</p>
         <p className="mt-4 text-[15px] leading-relaxed text-body">{book.intro}</p>
       </section>
 
       <section className="card">
-        <div className="flex items-center gap-3">
-          <Avatar name={book.author.name} color={book.color} />
-          <div>
-            <p className="text-[17px] font-bold">{book.author.name}</p>
-            <p className="text-sm text-sub">{book.author.role}</p>
+        <div className="flex items-end gap-3">
+          <Character name={book.author.name} size={76} />
+          <div className="relative flex-1 rounded-[1.125rem] rounded-bl-md bg-fill px-4 py-3.5">
+            <p className="text-[15px] leading-relaxed text-body">{book.author.pitch}</p>
           </div>
         </div>
-        <p className="mt-4 rounded-[0.875rem] bg-fill px-4 py-3.5 text-[15px] leading-relaxed text-body">“{book.author.pitch}”</p>
+        <p className="mt-3 text-[15px] font-bold">
+          {book.author.name} <span className="ml-1 text-sm font-normal text-sub">{book.author.role}</span>
+        </p>
       </section>
 
       <section className="card">
@@ -151,8 +153,8 @@ function Reader({ me, book, owned, save }: { me: Profile; book: Book; owned: Own
         <p className="text-sm text-sub">{done < total ? `${total}개 장 중 ${done}개 완성` : "완성된 풀이집"}</p>
       </header>
 
-      <section className="card flex flex-col items-center py-8 text-center">
-        <BookCover title={bookTitle(book, owned.year)} author={book.author.name} color={book.color} large />
+      <section className="card flex flex-col items-center py-8 text-center" style={{ background: `linear-gradient(180deg, ${ELEMENT_TINTS[book.color]} 0%, var(--color-card) 62%)` }}>
+        <BookCover title={book.title} year={book.id === "year" ? owned.year : undefined} author={book.author.name} color={book.color} large />
         <h1 className="mt-5 text-2xl font-bold tracking-tight">{bookTitle(book, owned.year)}</h1>
         <p className="mt-1 text-sm text-sub">{book.author.name}가 {me.name}님에게</p>
       </section>
