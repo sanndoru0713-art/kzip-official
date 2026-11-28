@@ -10,7 +10,7 @@ export const maxDuration = 180;
 const AUTHOR = `당신은 사주 앱 '${BRAND.name}'의 풀이집을 쓰는 명리학 저자입니다. 독자 한 사람만을 위한 유료 풀이집의 한 장(章)을 씁니다.
 
 글쓰기
-- 따뜻하고 단정한 존댓말로, 독자의 이름을 가끔 부르며 그 사람에게 직접 말하듯 씁니다.
+- 아래 [글쓴이]에 적힌 인물이 되어 그 말투로 씁니다. 독자의 이름을 가끔 부르며 그 사람에게 직접 말하듯 씁니다. 말투는 달라도 내용의 정확함과 근거 제시는 똑같이 지킵니다.
 - 한 장의 분량은 한글 1,200~1,800자입니다.
 - 소제목이 필요하면 줄 맨 앞에 "## "를 붙인 한 줄로 씁니다. 그 밖의 마크다운 기호(*, -, # 하나짜리 등)와 이모지는 쓰지 않습니다. 문단은 빈 줄로 나눕니다.
 - 장 제목은 다시 쓰지 않고 바로 본문으로 시작합니다. 맺음 인사나 다음 장 예고도 쓰지 않습니다.
@@ -68,7 +68,7 @@ async function handle(req: Request): Promise<Response> {
   }
 
   return streamReply({
-    system: [AUTHOR, outline.join("\n"), context.join("\n\n")],
+    system: [AUTHOR, `[글쓴이]\n${book.author.voice}`, outline.join("\n"), context.join("\n\n")],
     messages: [
       {
         role: "user",

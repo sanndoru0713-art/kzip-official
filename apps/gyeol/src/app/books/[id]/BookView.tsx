@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Gate from "@/components/Gate";
-import { BookCover } from "@/components/ui";
+import { Avatar, BookCover } from "@/components/ui";
 import { Book, bookById, bookTitle, bookYear } from "@/lib/books";
 import { currentDaeun, daeun, gyeokguk } from "@/lib/myeongri";
 import { paymentMode } from "@/lib/purchase";
@@ -48,14 +48,25 @@ function Sales({ me, saju, book, year, onBuy }: { me: Profile; saju: Saju; book:
     <div className="space-y-3">
       <header className="flex min-h-14 items-center"><Back /></header>
       <section className="card flex flex-col items-center text-center">
-        <BookCover title={bookTitle(book, year)} color={book.color} large />
+        <BookCover title={bookTitle(book, year)} author={book.author.name} color={book.color} large />
         <h1 className="mt-5 text-2xl font-bold tracking-tight">{bookTitle(book, year)}</h1>
         <p className="mt-1 text-sm text-sub">{book.subtitle}</p>
         <p className="mt-4 text-[15px] leading-relaxed text-body">{book.intro}</p>
       </section>
 
       <section className="card">
-        <h2 className="text-sm font-medium text-sub">{me.name}님만을 위해 씁니다</h2>
+        <div className="flex items-center gap-3">
+          <Avatar name={book.author.name} color={book.color} />
+          <div>
+            <p className="text-[17px] font-bold">{book.author.name}</p>
+            <p className="text-sm text-sub">{book.author.role}</p>
+          </div>
+        </div>
+        <p className="mt-4 rounded-[0.875rem] bg-fill px-4 py-3.5 text-[15px] leading-relaxed text-body">“{book.author.pitch}”</p>
+      </section>
+
+      <section className="card">
+        <h2 className="text-sm font-medium text-sub">{me.name}님만을 위해 {book.author.name}가 씁니다</h2>
         <p className="mt-2 text-[15px] leading-relaxed text-body">
           {pillarKo(saju.day)}일주, {gyeokguk(saju).name}
           {cur ? `, 지금 지나고 있는 ${pillarKo(cur.pillar)} 대운` : ""}을 바탕으로 구매 후 한 장씩 새로 작성돼요. 같은 책이라도 사람마다 내용이 달라요.
@@ -141,9 +152,9 @@ function Reader({ me, book, owned, save }: { me: Profile; book: Book; owned: Own
       </header>
 
       <section className="card flex flex-col items-center py-8 text-center">
-        <BookCover title={bookTitle(book, owned.year)} color={book.color} large />
+        <BookCover title={bookTitle(book, owned.year)} author={book.author.name} color={book.color} large />
         <h1 className="mt-5 text-2xl font-bold tracking-tight">{bookTitle(book, owned.year)}</h1>
-        <p className="mt-1 text-sm text-sub">{me.name}님을 위한 풀이집</p>
+        <p className="mt-1 text-sm text-sub">{book.author.name}가 {me.name}님에게</p>
       </section>
 
       {book.chapters.map((c, i) => {
@@ -156,7 +167,7 @@ function Reader({ me, book, owned, save }: { me: Profile; book: Book; owned: Own
             <h2 className="mt-1 text-xl font-bold tracking-tight">{c.title}</h2>
             <div className="mt-4">
               {text ? <Prose text={text} /> : null}
-              {isWriting && <p className="mt-3 text-sm text-sub" aria-live="polite">쓰는 중이에요…</p>}
+              {isWriting && <p className="mt-3 text-sm text-sub" aria-live="polite">{book.author.name}가 쓰는 중이에요…</p>}
             </div>
           </section>
         );

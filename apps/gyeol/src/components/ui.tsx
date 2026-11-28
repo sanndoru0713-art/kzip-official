@@ -95,7 +95,7 @@ export function CoinPill({ coins }: { coins: number }) {
 }
 
 /** 풀이집 표지 */
-export function BookCover({ title, color, large }: { title: string; color: number; large?: boolean }) {
+export function BookCover({ title, author, color, large }: { title: string; author: string; color: number; large?: boolean }) {
   return (
     <div
       className={`relative shrink-0 overflow-hidden rounded-r-lg rounded-l-[3px] shadow-md ${large ? "h-44 w-32 p-4" : "h-28 w-20 p-2.5"}`}
@@ -104,7 +104,7 @@ export function BookCover({ title, color, large }: { title: string; color: numbe
     >
       <span className="absolute inset-y-0 left-0 w-1.5 bg-black/15" />
       <p className={`break-keep pl-1.5 text-left font-bold leading-snug text-white ${large ? "text-[17px]" : "text-xs"}`}>{title}</p>
-      <p className={`absolute bottom-2.5 left-4 font-semibold tracking-widest text-white/70 ${large ? "text-xs" : "text-[9px]"}`}>GYEOL</p>
+      <p className={`absolute bottom-2.5 left-4 font-semibold text-white/80 ${large ? "text-xs" : "text-[9px]"}`}>{author}</p>
     </div>
   );
 }

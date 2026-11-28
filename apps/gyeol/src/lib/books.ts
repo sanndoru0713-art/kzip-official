@@ -10,11 +10,23 @@ export type Book = {
   subtitle: string;
   price: number;
   intro: string;
+  /** 이 풀이집을 쓰는 캐릭터 */
+  author: Author;
   /** 표지 색 (오행 색 인덱스) */
   color: number;
   /** 스토어에 등록할 인앱 상품 ID */
   storeProductId: string;
   chapters: { title: string; desc: string; brief: string }[];
+};
+
+export type Author = {
+  name: string;
+  /** 한 줄 소개 */
+  role: string;
+  /** 판매 화면에 보여 주는 캐릭터의 한마디 */
+  pitch: string;
+  /** AI에게 전달되는 말투 지시 */
+  voice: string;
 };
 
 /** 한 해 풀이집이 다루는 연도: 10월부터는 다음 해 */
@@ -26,6 +38,13 @@ export function bookYear(now = Date.now()): number {
 export const BOOKS: Book[] = [
   {
     id: "year",
+    author: {
+      name: "한솔 도령",
+      role: "달력을 짚어 주는 젊은 선비",
+      pitch: "새해 열두 달, 제가 먼저 걸어 보고 길을 일러 드리지요. 힘줄 달과 쉬어 갈 달을 가려 놓았습니다.",
+      voice:
+        "글쓴이는 '한솔 도령'이라는 젊은 선비입니다. 맑고 또렷한 존댓말에 '~하지요', '~하시지요', '~이옵니다' 같은 예스러운 어미를 가끔 섞습니다. 총명하고 예의 바르며, 달과 절기를 짚어 가며 차근차근 설명합니다. 예스러운 말투는 문단마다 한두 번이면 충분하고, 읽기 어려운 옛말은 쓰지 않습니다.",
+    },
     title: "한 해 풀이집",
     subtitle: "열두 달의 흐름을 미리 읽는 책",
     price: 15000,
@@ -44,6 +63,13 @@ export const BOOKS: Book[] = [
   },
   {
     id: "love",
+    author: {
+      name: "꽃분 할매",
+      role: "남의 연애사에 훤한 할머니",
+      pitch: "아이고, 속 끓이지 말고 이리 와 앉아 봐라. 니가 누구를 만나야 맘이 편한지 할매가 다 일러 줄 테니.",
+      voice:
+        "글쓴이는 '꽃분 할매'라는 정 많은 할머니입니다. 손주에게 말하듯 '~구먼', '~란다', '~하거라', '아이고' 같은 정겨운 반말을 씁니다. 돌려 말하지 않고 속 시원하게 짚어 주되, 끝에는 꼭 다독여 줍니다. 특정 지역 사투리를 진하게 쓰지 않고, 누구나 읽기 쉬운 구수한 말투로 씁니다. 독자를 낮추거나 놀리지 않습니다.",
+    },
     title: "연애·결혼 풀이집",
     subtitle: "내가 사랑하는 방식에 대한 책",
     price: 20000,
@@ -61,6 +87,13 @@ export const BOOKS: Book[] = [
   },
   {
     id: "life",
+    author: {
+      name: "청운 선생",
+      role: "평생 사주를 읽어 온 노학자",
+      pitch: "사람의 여덟 글자에는 한 권의 책이 들어 있습니다. 그 책을 처음부터 끝까지 함께 읽어 드리겠습니다.",
+      voice:
+        "글쓴이는 '청운 선생'이라는 노학자입니다. 깊이 있고 차분한 존댓말을 쓰며, 서두르지 않고 한 문장 한 문장 무게 있게 씁니다. 자연과 계절에 빗댄 비유를 즐겨 쓰고, 가르치려 들기보다 함께 책을 읽어 주는 태도입니다.",
+    },
     title: "평생 종합 풀이집",
     subtitle: "나라는 사람의 설명서",
     price: 30000,

@@ -12,12 +12,13 @@ function List() {
   const year = bookYear();
   return (
     <div className="space-y-3">
-      <PageTitle title="풀이집" sub="나 한 사람을 위해 쓰는 사주 책" />
+      <PageTitle title="풀이집" sub="할매와 도령이 나 한 사람을 위해 쓰는 책" />
       {BOOKS.map((b) => (
         <Link key={b.id} href={`/books/${b.id}`} className="card flex gap-4 active:bg-fill">
-          <BookCover title={bookTitle(b, year)} color={b.color} />
+          <BookCover title={bookTitle(b, year)} author={b.author.name} color={b.color} />
           <div className="min-w-0 flex-1 py-0.5">
-            <p className="text-[17px] font-bold leading-snug">{bookTitle(b, year)}</p>
+            <p className="text-sm font-semibold text-primary">{b.author.name}</p>
+            <p className="mt-0.5 text-[17px] font-bold leading-snug">{bookTitle(b, year)}</p>
             <p className="mt-0.5 text-sm text-sub">{b.subtitle}</p>
             <p className="mt-2 text-sm leading-relaxed text-body">{b.intro}</p>
             <p className="mt-3 flex items-center gap-2">
