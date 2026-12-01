@@ -97,6 +97,9 @@ def main():
     ap.add_argument("-o", "--out", default="out.mp4")
     ap.add_argument("--bg", help="배경 영상 또는 이미지 (없으면 플레이스홀더)")
     ap.add_argument("--audio", help="배경 음악 파일 (선택)")
+    ap.add_argument("--static", action="store_true", help="모든 문구를 처음부터 고정 노출(순차 등장 없음)")
+    ap.add_argument("--start", type=float, default=0, help="배경 영상 시작 지점(초)")
+    ap.add_argument("--duration", type=float, help="출력 길이(초). --static일 때 기본값은 배경 영상 전체")
     a = ap.parse_args()
 
     cfg = json.load(open(a.config, encoding="utf-8"))
@@ -107,12 +110,20 @@ def main():
     cta_hold = t.get("cta_hold", 3.0)    # CTA 등장 후 유지 시간
     n = len(cfg["items"])
 
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     tmp = tempfile.mkdtemp(dir=os.path.dirname(os.path.abspath(a.out)))
     try:
         # 상태별 오버레이 PNG + concat 목록
-        states = [(k, False, intro if k == 0 else step) for k in range(n + 1)]
-        states[-1] = (n, False, step)
-        states.append((n, True, cta_hold))
+        if a.static:
+            dur = a.duration
+            if dur is None:
+                dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                                     "-of", "default=nw=1:nk=1", a.bg]).decode()) - a.start
+            states = [(n, True, dur)]
+        else:
+            states = [(k, False, intro if k == 0 else step) for k in range(n + 1)]
+            states[-1] = (n, False, step)
+            states.append((n, True, cta_hold))
         lst = []
         for idx, (k, cta, dur) in enumerate(states):
             p = os.path.join(tmp, f"ov_{idx:02d}.png")
@@ -129,7 +140,7 @@ def main():
             bg_in = ["-loop", "1", "-framerate", "30", "-t", str(total), "-i", a.bg]
             bg_f = f"[0:v]{fit},zoompan=z='min(1+0.0004*on,1.06)':d=1:s={W}x{H}:fps=30"
         elif a.bg:
-            bg_in = ["-stream_loop", "-1", "-i", a.bg]
+            bg_in = ["-ss", str(a.start), "-stream_loop", "-1", "-i", a.bg]
             bg_f = f"[0:v]{fit},fps=30"
         else:
             bg_in = ["-f", "lavfi", "-i",
@@ -145,7 +156,7 @@ def main():
             cmd += ["-i", a.audio]
             maps += ["-map", "2:a", "-c:a", "aac", "-b:a", "192k", "-af", f"afade=t=out:st={total-1}:d=1"]
         elif a.bg and not os.path.splitext(a.bg)[1].lower() in (".jpg", ".jpeg", ".png", ".webp"):
-            maps += ["-map", "0:a?", "-c:a", "aac"]
+            maps += ["-map", "0:a?", "-c:a", "aac", "-b:a", "192k"]
         cmd += ["-filter_complex", fc, *maps, "-t", str(total),
                 "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", "30",
                 "-movflags", "+faststart", a.out]
